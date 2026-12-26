@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>W3S CSS Complete Visual Mastery</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --panel: #0b1120;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #f97316;
+      --blue: #38bdf8;
+      --green: #22c55e;
+      --pink: #ec4899;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+      padding: 24px 16px 80px;
+    }
+
+    .wrap { max-width: 1120px; margin: 0 auto; }
+
+    header.top {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 22px 24px;
+      margin-bottom: 24px;
+    }
+
+    header.top h1 { margin: 0 0 6px; font-size: 24px; }
+    header.top p { margin: 0 0 12px; color: var(--muted); font-size: 14px; }
+
+    .nav-pills { display: flex; flex-wrap: wrap; gap: 8px; }
+    .nav-pills a {
+      text-decoration: none;
+      background: var(--panel);
+      color: var(--blue);
+      border: 1px solid var(--border);
+      padding: 6px 12px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-pills a:hover { border-color: var(--accent); color: var(--accent); }
+
+    h2.sec-title {
+      margin: 36px 0 14px;
+      padding-bottom: 8px;
+      border-bottom: 2px solid var(--accent);
+      font-size: 19px;
+      letter-spacing: 0.3px;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(460px, 1fr));
+      gap: 16px;
+    }
+
+    @media (max-width: 540px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .card h3 { margin: 0; font-size: 16px; color: var(--blue); }
+    .note { margin: 0; font-size: 13px; color: #cbd5e1; }
+    .note strong { color: #fff; }
+
+    pre {
+      margin: 0;
+      background: var(--panel);
+      border: 1px solid #1e293b;
+      padding: 10px 12px;
+      border-radius: 8px;
+      font-size: 12.5px;
+      overflow-x: auto;
+      color: #e2e8f0;
+      font-family: Consolas, monospace;
+    }
+
+    .demo {
+      background: #0b1222;
+      border: 1px dashed #475569;
+      border-radius: 8px;
+      padding: 12px;
+      font-size: 13px;
+    }
+
+    .btns { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 8px; }
+    .btns button {
+      background: #1e293b;
+      color: #e2e8f0;
+      border: 1px solid #475569;
+      padding: 4px 10px;
+      border-radius: 6px;
+      cursor: pointer;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .btns button.active, .btns button:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #000;
+    }
+
+    /* Demo 1: Combinators */
+    .comb-box > p { color: var(--green); font-weight: 700; margin: 2px 0; }
+    .comb-box p { margin: 2px 0; }
+    .comb-h + p { background: #334155; padding: 2px 6px; border-radius: 4px; }
+
+    /* Demo 2: Pseudo-classes & Pseudo-elements */
+    .pseudo-btn {
+      background: var(--blue); color: #000; border: none; padding: 7px 14px;
+      border-radius: 6px; font-weight: 700; cursor: pointer; transition: transform 0.2s;
+    }
+    .pseudo-btn:hover { background: var(--accent); transform: scale(1.06); }
+    .pseudo-btn:active { transform: scale(0.95); }
+    .pseudo-btn::after { content: " →"; }
+    .nth-list span { display: inline-block; padding: 4px 10px; border-radius: 4px; background: #334155; margin-right: 4px; }
+    .nth-list span:nth-child(even) { background: var(--accent); color: #000; font-weight: 700; }
+
+    /* Demo 3: Box Model */
+    .bm-outer { background: #7c2d12; padding: 10px; display: inline-block; border-radius: 4px; }
+    .bm-box {
+      width: 200px;
+      padding: 15px;
+      border: 5px solid var(--blue);
+      outline: 3px dashed var(--green);
+      outline-offset: 3px;
+      background: #1e293b;
+      text-align: center;
+      font-weight: 700;
+    }
+
+    /* Demo 4: Display & Hide */
+    .disp-item { background: var(--blue); color: #000; padding: 4px 8px; border-radius: 4px; font-weight: 700; margin: 2px; }
+
+    /* Demo 5: Position */
+    .pos-stage {
+      position: relative;
+      height: 140px;
+      overflow-y: auto;
+      background: #111827;
+      border: 1px solid #475569;
+      padding: 10px;
+      border-radius: 6px;
+    }
+    .pos-card {
+      position: relative;
+      background: #1e293b;
+      border: 1px solid #64748b;
+      padding: 16px;
+      border-radius: 6px;
+      margin-bottom: 12px;
+    }
+    .pos-badge {
+      position: absolute;
+      top: 6px;
+      right: 6px;
+      background: var(--pink);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 2px 6px;
+      border-radius: 4px;
+    }
+    .pos-sticky {
+      position: sticky;
+      top: 0;
+      background: var(--accent);
+      color: #000;
+      font-weight: 700;
+      padding: 4px 8px;
+      border-radius: 4px;
+      z-index: 5;
+      margin-bottom: 8px;
+    }
+
+    /* Demo 6: Flexbox */
+    .flex-stage {
+      display: flex;
+      min-height: 90px;
+      background: #111827;
+      border: 1px solid #475569;
+      border-radius: 6px;
+      padding: 8px;
+      gap: 8px;
+    }
+    .flex-box {
+      background: var(--blue);
+      color: #000;
+      font-weight: 700;
+      padding: 8px 14px;
+      border-radius: 6px;
+    }
+
+    /* Demo 7: Grid */
+    .grid-stage {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+    .grid-cell {
+      background: #334155;
+      padding: 10px;
+      text-align: center;
+      border-radius: 6px;
+      font-weight: 600;
+    }
+    .grid-span2 { grid-column: span 2; background: var(--accent); color: #000; }
+
+    /* Demo 8: Overflow & Object-Fit */
+    .ovf-box {
+      width: 220px; height: 55px;
+      border: 2px solid var(--pink);
+      padding: 4px;
+      background: #111827;
+    }
+
+    /* Demo 9: Colors, Gradients, Shadow, Transform, Keyframes */
+    .grad-box {
+      padding: 12px;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #f97316, #ec4899);
+      box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+      color: #fff;
+      font-weight: 700;
+      text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+      transition: transform 0.25s ease;
+      cursor: pointer;
+    }
+    .grad-box:hover { transform: translateY(-4px) scale(1.02) rotate(-1deg); }
+
+    @keyframes pulseDot {
+      0%, 100% { transform: scale(1); opacity: 1; }
+      50% { transform: scale(1.4); opacity: 0.4; }
+    }
+    .dot {
+      display: inline-block; width: 12px; height: 12px;
+      background: var(--green); border-radius: 50%;
+      animation: pulseDot 1.2s infinite;
+      margin-right: 6px;
+    }
+
+    /* Demo 10: Table */
+    table.clean { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+    table.clean th, table.clean td { border: 1px solid #475569; padding: 5px 8px; text-align: left; }
+    table.clean th { background: #334155; }
+    table.clean tr:nth-child(even) td { background: #162033; }
+  </style>
+</head>
+<body>
+<div class="wrap">
+
+  <header class="top">
+    <h1>W3Schools CSS — Complete Live Visual Cheat Sheet</h1>
+    <p>Every core W3Schools CSS topic in one page: minimal syntax + plain-English rule + live browser output you can click and test.</p>
+    <nav class="nav-pills">
+      <a href="#s1">1. Selectors &amp; Specificity</a>
+      <a href="#s2">2. Box Model &amp; Styling</a>
+      <a href="#s3">3. Display, Position &amp; Units</a>
+      <a href="#s4">4. Flexbox, Grid &amp; Responsive</a>
+      <a href="#s5">5. Visual Effects &amp; Modern CSS</a>
+    </nav>
+  </header>
+
+  <!-- SECTION 1 -->
+  <h2 id="s1" class="sec-title">1. CSS Insertion, Selectors, Combinators, Specificity &amp; Pseudo</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>How CSS Is Added &amp; Priority (Cascade)</h3>
+      <p class="note"><strong>Rule:</strong> <code>Inline style="..."</code> overrides <code>&lt;style&gt;</code> &amp; external <code>.css</code>. Between Internal and External, <strong>whichever comes last in &lt;head&gt; wins</strong>.</p>
+      <pre>/* 1. External (Best): */ &lt;link rel="stylesheet" href="style.css"&gt;
+/* 2. Internal:        */ &lt;style&gt; p { color: blue; } &lt;/style&gt;
+/* 3. Inline (Highest):*/ &lt;p style="color: red;"&gt;Hi&lt;/p&gt;</pre>
+      <div class="demo">
+        <strong>Specificity Score:</strong> <code>!important</code> &gt; Inline (1000) &gt; <code>#id</code> (100) &gt; <code>.class</code> / <code>:hover</code> / <code>[attr]</code> (10) &gt; <code>tag</code> (1) &gt; <code>*</code> (0).
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Selectors &amp; Combinators</h3>
+      <p class="note"><strong>Space</strong> = any descendant inside. <strong>&gt;</strong> = direct child only. <strong>+</strong> = very next sibling. <strong>~</strong> = all following siblings.</p>
+      <pre>.box p      { } /* Any &lt;p&gt; inside .box */
+.box &gt; p    { color: green; } /* Direct child &lt;p&gt; only */
+h4 + p      { background: gray; } /* First &lt;p&gt; right after h4 */
+input[type="text"] { } /* Attribute selector */</pre>
+      <div class="demo comb-box">
+        <p>Direct child &lt;p&gt; (green)</p>
+        <div><p style="color:#94a3b8;font-weight:400;">Nested &lt;p&gt; inside inner div (NOT direct child)</p></div>
+        <h4 class="comb-h" style="margin:6px 0 2px;">Heading (h4)</h4>
+        <p>Next sibling right after h4 (highlighted by +)</p>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Pseudo-classes (<code>:</code>) &amp; Pseudo-elements (<code>::</code>)</h3>
+      <p class="note"><strong><code>:</code></strong> targets a state (<code>:hover</code>, <code>:focus</code>, <code>:nth-child()</code>, <code>:not()</code>). <strong><code>::</code></strong> inserts/styles a virtual part (<code>::before</code>, <code>::after</code>, <code>::selection</code>).</p>
+      <pre>.btn:hover   { transform: scale(1.06); }
+.btn::after  { content: " →"; }
+span:nth-child(even) { background: orange; }</pre>
+      <div class="demo">
+        <button class="pseudo-btn" type="button">Hover &amp; Click Me</button>
+        <div class="nth-list" style="margin-top:10px;">
+          <span>1</span><span>2 (even)</span><span>3</span><span>4 (even)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Text, Fonts, Tables &amp; Lists</h3>
+      <p class="note"><strong><code>border-collapse: collapse</code></strong> merges ugly double borders in HTML tables. <strong><code>list-style: none</code></strong> removes bullet dots on nav menus.</p>
+      <pre>table { border-collapse: collapse; width: 100%; }
+tr:nth-child(even) { background: #162033; }
+p { font-weight: 700; line-height: 1.5; text-transform: uppercase; }</pre>
+      <div class="demo">
+        <table class="clean">
+          <tr><th>Property</th><th>Result</th></tr>
+          <tr><td>border-collapse</td><td>Single clean border lines</td></tr>
+          <tr><td>nth-child(even)</td><td>Zebra row shading</td></tr>
+        </table>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 2 -->
+  <h2 id="s2" class="sec-title">2. Box Model, <code>box-sizing</code>, Margin vs Padding, Outline &amp; Background</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Box Model &amp; <code>box-sizing</code> (Interactive!)</h3>
+      <p class="note"><strong>Margin</strong> = outside space (auto-collapses vertically). <strong>Padding</strong> = inside space. <strong>Outline</strong> = drawn outside border, takes ZERO layout space.</p>
+      <pre>.box { width: 200px; padding: 15px; border: 5px solid; }
+/* content-box total width = 200 + 30 + 10 = 240px! */
+/* border-box  total width = 200px (locked!)         */</pre>
+      <div class="demo">
+        <div class="btns">
+          <button type="button" id="bm-content" onclick="setBM('content-box')">content-box (240px)</button>
+          <button type="button" id="bm-border" class="active" onclick="setBM('border-box')">border-box (200px)</button>
+        </div>
+        <div class="bm-outer">
+          <div id="bm-target" class="bm-box" style="box-sizing:border-box;">Total Width: <span id="bm-read">200</span>px</div>
+        </div>
+        <div style="font-size:11.5px;color:var(--muted);margin-top:6px;">Green dashed = <code>outline</code> | Blue = <code>border</code> | Brown = parent</div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Colors, Gradients, Shadows &amp; Centering Block</h3>
+      <p class="note"><strong><code>max-width + margin: 0 auto</code></strong> centers a fixed-width block cleanly without breaking mobile screens. <strong><code>rgba(0,0,0,0.5)</code></strong> sets color opacity; <code>hsla</code> uses Hue/Saturation/Lightness.</p>
+      <pre>.card { max-width: 500px; margin: 0 auto; }
+.glow {
+  background: linear-gradient(135deg, #f97316, #ec4899);
+  box-shadow: 0 8px 20px rgba(249,115,22,0.35);
+}</pre>
+      <div class="demo">
+        <div class="grad-box">Hover me: Gradient + Box-Shadow + Text-Shadow + 2D Transform!</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 3 -->
+  <h2 id="s3" class="sec-title">3. Display, Hiding Elements, Positioning, Overflow, Float &amp; Units</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3><code>block</code> vs <code>inline</code> vs <code>inline-block</code></h3>
+      <p class="note"><strong>block</strong> = new line, respects width/height. <strong>inline</strong> = same line, ignores width/height. <strong>inline-block</strong> = same line AND respects width/height!</p>
+      <pre>span { display: inline-block; width: 110px; height: 34px; }</pre>
+      <div class="demo">
+        <div class="btns">
+          <button type="button" onclick="setDisp('inline', this)">inline</button>
+          <button type="button" class="active" onclick="setDisp('inline-block', this)">inline-block</button>
+          <button type="button" onclick="setDisp('block', this)">block</button>
+        </div>
+        <div id="disp-wrap">
+          <span class="disp-item" style="display:inline-block;width:110px;height:36px;">Box A (110x36)</span>
+          <span class="disp-item" style="display:inline-block;width:110px;height:36px;">Box B (110x36)</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3><code>display: none</code> vs <code>visibility: hidden</code> vs <code>opacity: 0</code></h3>
+      <p class="note">Only <code>display: none</code> removes space. Both <code>visibility: hidden</code> &amp; <code>opacity: 0</code> keep empty space—and <strong><code>opacity: 0</code> is STILL clickable!</strong></p>
+      <pre>.a { display: none; }      /* Gone + No space + No click */
+.b { visibility: hidden; } /* Space kept + No click */
+.c { opacity: 0; }         /* Space kept + CLICKABLE! */</pre>
+      <div class="demo">
+        <div class="btns">
+          <button type="button" class="active" onclick="setHide('visible', this)">Visible</button>
+          <button type="button" onclick="setHide('none', this)">display: none</button>
+          <button type="button" onclick="setHide('hidden', this)">visibility: hidden</button>
+          <button type="button" onclick="setHide('opacity', this)">opacity: 0</button>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;">
+          <button id="hide-btn" type="button" onclick="alert('You clicked the button!')" style="background:var(--green);border:none;padding:6px 12px;border-radius:6px;font-weight:700;cursor:pointer;">Click Target</button>
+          <span style="background:#334155;padding:6px 10px;border-radius:6px;">Neighbor Text</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Positioning: <code>relative + absolute</code>, <code>sticky</code>, <code>fixed</code>, <code>z-index</code></h3>
+      <p class="note"><strong><code>absolute</code></strong> anchors to nearest <code>relative</code> parent (otherwise flies to &lt;body&gt;). <strong><code>sticky</code></strong> scrolls normally until <code>top: 0</code>, then sticks inside parent. Higher <strong><code>z-index</code></strong> sits in front.</p>
+      <pre>.parent { position: relative; }
+.badge  { position: absolute; top: 6px; right: 6px; }
+.header { position: sticky; top: 0; z-index: 5; }</pre>
+      <div class="demo">
+        <div class="pos-stage">
+          <div class="pos-sticky">Scroll down inside this box — I am position: sticky!</div>
+          <div class="pos-card">
+            Parent has <code>position: relative</code>
+            <span class="pos-badge">absolute badge</span>
+          </div>
+          <div style="height:120px;color:var(--muted);">Extra scroll space... keep scrolling to test sticky!</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Overflow, Float &amp; CSS Units (<code>rem</code> vs <code>em</code> vs <code>dvh</code>)</h3>
+      <p class="note"><strong><code>rem</code></strong> = Root <code>&lt;html&gt;</code> size (16px). <strong><code>em</code></strong> = Parent font-size. <strong><code>dvh</code></strong> = Dynamic mobile screen height (accounts for browser URL bar). <strong><code>float: left</code></strong> wraps text around images (modern layouts use Flex/Grid instead).</p>
+      <pre>.scroll { overflow: auto; } /* Scrollbar ONLY if text overflows */
+.text   { font-size: 2rem; } /* Always 2 x root html (32px) */</pre>
+      <div class="demo">
+        <div class="btns">
+          <button type="button" class="active" onclick="setOvf('auto', this)">overflow: auto</button>
+          <button type="button" onclick="setOvf('hidden', this)">overflow: hidden</button>
+          <button type="button" onclick="setOvf('visible', this)">overflow: visible</button>
+        </div>
+        <div id="ovf-box" class="ovf-box" style="overflow:auto;">
+          Long content test: Line 1 of overflow text. Line 2 of overflow text. Line 3 spills outside the box boundary!
+        </div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 4 -->
+  <h2 id="s4" class="sec-title">4. Flexbox, CSS Grid &amp; Media Queries (Interactive!)</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>Flexbox (1D Layout — Row OR Column)</h3>
+      <p class="note"><strong><code>justify-content</code></strong> aligns along main axis. <strong><code>align-items</code></strong> aligns along cross axis. Items also support <code>flex: 1</code>, <code>flex-wrap: wrap</code>, and <code>gap</code>.</p>
+      <pre id="flex-code">.nav { display: flex; justify-content: space-between; align-items: center; }</pre>
+      <div class="demo">
+        <div class="btns">
+          <button type="button" onclick="setFlex('flex-start', 'stretch', this)">flex-start</button>
+          <button type="button" onclick="setFlex('center', 'center', this)">dead center</button>
+          <button type="button" class="active" onclick="setFlex('space-between', 'center', this)">space-between</button>
+          <button type="button" onclick="setFlex('space-around', 'flex-end', this)">space-around</button>
+        </div>
+        <div id="flex-stage" class="flex-stage" style="justify-content:space-between;align-items:center;">
+          <div class="flex-box">Logo</div>
+          <div class="flex-box">Links</div>
+          <div class="flex-box">CTA</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>CSS Grid (2D — Rows &amp; Columns) + Media Queries</h3>
+      <p class="note"><strong><code>1fr</code></strong> splits leftover space cleanly. <strong><code>@media (max-width: 768px)</code></strong> changes styles on mobile phones (requires <code>&lt;meta name="viewport"&gt;</code>).</p>
+      <pre>.grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+.wide { grid-column: span 2; }
+@media (max-width: 768px) { .grid { grid-template-columns: 1fr; } }</pre>
+      <div class="demo grid-stage">
+        <div class="grid-cell grid-span2">grid-column: span 2</div>
+        <div class="grid-cell">1fr</div>
+        <div class="grid-cell">1fr</div>
+        <div class="grid-cell">1fr</div>
+        <div class="grid-cell">1fr</div>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- SECTION 5 -->
+  <h2 id="s5" class="sec-title">5. Variables, Transitions, <code>@keyframes</code>, <code>object-fit</code> &amp; Modern CSS</h2>
+  <div class="grid">
+
+    <div class="card">
+      <h3>CSS Variables, <code>object-fit</code> &amp; Keyframe Animations</h3>
+      <p class="note"><strong><code>--var</code></strong> stores reusable colors/fonts. <strong><code>object-fit: cover</code></strong> crops photos nicely into fixed boxes without squishing faces! <strong><code>@keyframes</code></strong> runs looping animations.</p>
+      <pre>:root { --accent: #f97316; }
+h1  { color: var(--accent); }
+img { width: 100%; height: 200px; object-fit: cover; }
+@keyframes pulse { 50% { transform: scale(1.4); } }</pre>
+      <div class="demo">
+        <span class="dot"></span> <strong>Live Keyframe Pulse</strong> &nbsp;|&nbsp;
+        <code>cursor: not-allowed</code>: <button type="button" disabled style="cursor:not-allowed;opacity:0.5;">Disabled Button</button>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Modern CSS (1-Line Awareness Only)</h3>
+      <p class="note">Quick modern features now listed on W3Schools:</p>
+      <pre>/* 1. Native CSS Nesting (no Sass needed): */
+.card { background: black; &amp;:hover { color: orange; } }
+
+/* 2. Clamp fluid font: */ font-size: clamp(1rem, 2vw, 2.5rem);
+/* 3. :has() parent selector: */ .card:has(img) { padding: 0; }
+/* 4. @layer &amp; @container: */ control cascade order &amp; card-width rules.</pre>
+      <div class="demo" style="color:var(--muted);">
+        You're covered on every modern CSS feature without wasting hours reading docs.
+      </div>
+    </div>
+
+  </div>
+
+</div>
+
+<script>
+  function activateBtn(btn) {
+    if (!btn) return;
+    btn.parentElement.querySelectorAll("button").forEach(b => b.classList.remove("active"));
+    btn.classList.add("active");
+  }
+
+  function setBM(mode) {
+    const el = document.getElementById("bm-target");
+    el.style.boxSizing = mode;
+    document.getElementById("bm-read").textContent = mode === "border-box" ? "200" : "240";
+    document.getElementById("bm-content").classList.toggle("active", mode === "content-box");
+    document.getElementById("bm-border").classList.toggle("active", mode === "border-box");
+  }
+
+  function setDisp(val, btn) {
+    activateBtn(btn);
+    document.querySelectorAll("#disp-wrap .disp-item").forEach(el => { el.style.display = val; });
+  }
+
+  function setHide(mode, btn) {
+    activateBtn(btn);
+    const b = document.getElementById("hide-btn");
+    b.style.display = mode === "none" ? "none" : "inline-block";
+    b.style.visibility = mode === "hidden" ? "hidden" : "visible";
+    b.style.opacity = mode === "opacity" ? "0" : "1";
+  }
+
+  function setOvf(val, btn) {
+    activateBtn(btn);
+    document.getElementById("ovf-box").style.overflow = val;
+  }
+
+  function setFlex(jc, ai, btn) {
+    activateBtn(btn);
+    const stage = document.getElementById("flex-stage");
+    stage.style.justifyContent = jc;
+    stage.style.alignItems = ai;
+    document.getElementById("flex-code").textContent =
+      `.nav { display: flex; justify-content: ${jc}; align-items: ${ai}; }`;
+  }
+</script>
+</body>
+</html>
+

@@ -1,0 +1,278 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Lab 5 — Multi-Control Form &amp; Event Delegation</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        padding: 32px 16px;
+        line-height: 1.5;
+      }
+      .card {
+        max-width: 620px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 24px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+      }
+      h1 {
+        font-size: 20px;
+        color: navy;
+        margin-bottom: 16px;
+      }
+      fieldset {
+        border: 1px solid lightgray;
+        border-radius: 6px;
+        padding: 12px 16px;
+        margin-bottom: 14px;
+      }
+      legend {
+        font-weight: bold;
+        color: navy;
+        padding: 0 6px;
+      }
+      .option-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 16px;
+        margin-top: 6px;
+      }
+      label {
+        cursor: pointer;
+      }
+      .field-label {
+        display: block;
+        font-weight: bold;
+        color: navy;
+        margin-bottom: 6px;
+      }
+      select {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid lightgray;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 6px;
+      }
+      .hint {
+        font-size: 13px;
+        color: dimgray;
+        margin-bottom: 14px;
+      }
+      .agree-row {
+        display: block;
+        margin-bottom: 14px;
+        font-weight: bold;
+      }
+      .primary-btn {
+        background-color: navy;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        cursor: pointer;
+        font-weight: bold;
+      }
+      .error {
+        color: crimson;
+        font-size: 13px;
+        min-height: 20px;
+        margin: 10px 0;
+      }
+      .quote-list {
+        list-style: none;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+        margin-top: 12px;
+      }
+      .quote-item {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 12px;
+        background-color: whitesmoke;
+        border: 1px solid lightgray;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      .remove-btn {
+        background-color: crimson;
+        color: white;
+        border: none;
+        padding: 6px 10px;
+        border-radius: 4px;
+        cursor: pointer;
+        font-size: 12px;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>DocuSpec Project Scope Estimator</h1>
+
+      <form id="scopeForm">
+        <fieldset>
+          <legend>1. Document Format (Pick 1)</legend>
+          <div class="option-row">
+            <label
+              ><input type="radio" name="docFormat" value="HTML5" />
+              HTML5</label
+            >
+            <label
+              ><input type="radio" name="docFormat" value="EPUB 3" /> EPUB
+              3</label
+            >
+            <label
+              ><input type="radio" name="docFormat" value="XML" /> XML</label
+            >
+          </div>
+        </fieldset>
+
+        <fieldset>
+          <legend>2. Extra Checks (Optional)</legend>
+          <div class="option-row">
+            <label
+              ><input
+                type="checkbox"
+                name="extras"
+                value="WCAG Accessibility" />
+              WCAG Accessibility</label
+            >
+            <label
+              ><input type="checkbox" name="extras" value="Responsive Audit" />
+              Responsive Audit</label
+            >
+            <label
+              ><input type="checkbox" name="extras" value="JSON-LD SEO" />
+              JSON-LD SEO</label
+            >
+          </div>
+        </fieldset>
+
+        <label for="turnaround" class="field-label">3. Turnaround Tier:</label>
+        <select id="turnaround" name="turnaround">
+          <optgroup label="Standard">
+            <option value="5 Days">5 Days</option>
+            <option value="3 Days">3 Days</option>
+          </optgroup>
+          <optgroup label="Express">
+            <option value="24 Hours (+Rush)">24 Hours (+Rush)</option>
+          </optgroup>
+        </select>
+        <p id="tierHint" class="hint">Standard delivery selected.</p>
+
+        <label class="agree-row">
+          <input type="checkbox" id="agreeCheck" /> I confirm QC specs are final
+        </label>
+
+        <button type="submit" class="primary-btn">Generate Quote Log</button>
+      </form>
+
+      <p id="formError" class="error"></p>
+      <ul id="quoteLog" class="quote-list"></ul>
+    </main>
+
+    <script>
+      // WRITE YOUR JS HERE (NO AI autocomplete!):
+
+      // 1. Grab: #scopeForm, #turnaround, #tierHint, #agreeCheck, #formError, #quoteLog
+
+      const scopeForm = document.querySelector("#scopeForm");
+      const turnaround = document.querySelector("#turnaround");
+      const tierHint = document.querySelector("#tierHint");
+      const agreeCheck = document.querySelector("#agreeCheck");
+      const formError = document.querySelector("#formError");
+      const quoteLog = document.querySelector("#quoteLog");
+
+      // 2. Live <select> "change" event on #turnaround:
+      //    - If turnaround.value.includes("Rush") -> tierHint.textContent = "Express rush charges apply!" (and tierHint.style.color = "crimson")
+      //    - Else -> tierHint.textContent = "Standard delivery selected." (and tierHint.style.color = "dimgray")
+
+      turnaround.addEventListener("change", function () {
+        if (turnaround.value.includes("Rush")) {
+          tierHint.textContent = "Express rush charges apply!";
+          tierHint.style.color = "crimson";
+        } else {
+          tierHint.textContent = "Standard delivery selected.";
+          tierHint.style.color = "dimgray";
+        }
+      });
+
+      // 3. On #scopeForm "submit":
+      //    - event.preventDefault()
+      //    - Grab selected radio: document.querySelector('input[name="docFormat"]:checked')
+      //    - Validate: if selectedRadio === null OR !agreeCheck.checked -> show error in #formError & return!
+      //    - Clear #formError.textContent = ""
+      //    - Read checked checkboxes (`document.querySelectorAll('input[name="extras"]:checked')`):
+      //        Push each `.value` into an array `let extras = [];`
+      //        If `extras.length === 0`, extrasText = "None"; else `extras.join(", ")`!
+      //    - Build <li class="quote-item"> using createElement:
+      //        - <span> text: `${selectedRadio.value} | ${turnaround.value} | Extras: ${extrasText}`
+      //        - <button type="button" class="remove-btn">Remove</button> (DO NOT attach click listener to remove-btn here!)
+      //        - Append span & button into li, append li into #quoteLog
+      //    - Call form.reset() and reset #tierHint back to default gray text!
+
+      scopeForm.addEventListener("submit", function (event) {
+        event.preventDefault();
+        const selectedRadio = document.querySelector(
+          "input[name='docFormat']:checked",
+        );
+        if (selectedRadio === null || !agreeCheck.checked) {
+          formError.textContent =
+            "Please select a document format and agree to the terms.";
+          return;
+        }
+        formError.textContent = "";
+        const extras = document.querySelectorAll(
+          'input[name="extras"]:checked',
+        );
+        let extrasText = "";
+        if (extras.length === 0) {
+          extrasText = "None";
+        } else {
+          const extrasArray = [];
+          extras.forEach(function (extra) {
+            extrasArray.push(extra.value);
+          });
+          extrasText = extrasArray.join(", ");
+        }
+        const li = document.createElement("li");
+        li.classList.add("quote-item");
+        const span = document.createElement("span");
+        span.textContent = `${selectedRadio.value} | ${turnaround.value} | Extras: ${extrasText}`;
+        const button = document.createElement("button");
+        button.type = "button";
+        button.classList.add("remove-btn");
+        button.textContent = "Remove";
+        li.appendChild(span);
+        li.appendChild(button);
+        quoteLog.appendChild(li);
+        scopeForm.reset();
+        tierHint.textContent = "Standard delivery selected.";
+        tierHint.style.color = "dimgray";
+      });
+
+      // 4. EVENT DELEGATION (ONE single click listener on #quoteLog — NOT on individual buttons!):
+      //    - Listen for "click" on #quoteLog:
+      //        - If `event.target.classList.contains("remove-btn")`:
+      //            `event.target.closest("li").remove();`
+
+      quoteLog.addEventListener("click", function (event) {
+        if (event.target.classList.contains("remove-btn")) {
+          event.target.closest("li").remove();
+        }
+      });
+    </script>
+  </body>
+</html>

@@ -1,0 +1,121 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        padding: 24px;
+        line-height: 1.5;
+      }
+      .dashboard {
+        max-width: 960px;
+        margin: 0 auto;
+      }
+      .dash-title {
+        color: navy;
+        font-size: 22px;
+        margin-bottom: 16px;
+      }
+      .bento-grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 16px;
+        grid-auto-rows: minmax(120px, auto);
+      }
+      .kpi {
+        background-color: white;
+        border: 1px solid lightgray;
+        border-radius: 10px;
+        padding: 20px;
+      }
+      .hero-kpi {
+        color: white;
+        background-color: navy;
+        grid-column: span 2;
+        grid-row: span 2;
+        display: grid;
+        place-items: center;
+      }
+      .hero-inner {
+        text-align: center;
+      }
+      .big-num {
+        font-size: 32px;
+        font-weight: bold;
+        margin: 8px 0;
+      }
+      .span-2 {
+        grid-column: span 2;
+      }
+      .center-kpi {
+        background-color: aliceblue;
+        border-color: navy;
+        display: grid;
+      }
+      .center-inner {
+        text-align: center;
+        display: grid;
+        place-items: center;
+      }
+      @media (max-width: 700px) {
+        .bento-grid {
+          grid-template-columns: 1fr;
+        }
+        .hero-kpi,
+        .span-2 {
+          grid-column: span 1;
+          grid-row: span 1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="dashboard">
+      <h1 class="dash-title">DocuSpec Publishing Bento Dashboard</h1>
+      <section class="bento-grid">
+        <article class="kpi hero-kpi">
+          <div class="hero-inner">
+            <h2>Monthly Pages Checked</h2>
+            <p class="big-num">48,250</p>
+            <p>Updated <time datetime="2026-12-16">Dec 16, 2026</time></p>
+          </div>
+        </article>
+        <article class="kpi">
+          <h2>Active QA</h2>
+          <p>19 Editors</p>
+        </article>
+        <article class="kpi">
+          <h2>XML Errors</h2>
+          <p>0 Critical</p>
+        </article>
+        <article class="kpi span-2 center-kpi">
+          <div class="center-inner">
+            <h2>Next Client Audit</h2>
+            <p><time datetime="2026-12-18">Dec 18, 2026</time></p>
+          </div>
+        </article>
+        <article class="kpi">
+          <h2>EPUB Queue</h2>
+          <p>14 Files</p>
+        </article>
+        <article class="kpi">
+          <h2>ARIA Score</h2>
+          <p>98%</p>
+        </article>
+        <article class="kpi span-2">
+          <h2>QC Status</h2>
+          <p>All XML &amp; HTML5 builds passing</p>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

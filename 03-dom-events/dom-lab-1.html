@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        padding: 24px;
+        line-height: 1.5;
+      }
+
+      .tabs-box {
+        max-width: 680px;
+        margin: 40px auto;
+        background-color: white;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+        overflow: hidden;
+      }
+      .tab-bar {
+        display: flex;
+        flex-direction: row;
+        background: whitesmoke;
+        border-bottom: 1px solid lightgray;
+      }
+      .tab-btn {
+        display: flex;
+        flex: 1;
+        justify-content: center;
+        /* equal width across the bar (flex: 1), */
+        padding: 12px;
+        border: none;
+        background: transparent;
+        cursor: pointer;
+        font-weight: bold;
+      }
+
+      .tab-btn.active {
+        background: navy;
+        color: white;
+      }
+      .panels {
+        padding: 20px;
+      }
+      .tab-panel {
+        margin-bottom: 16px;
+      }
+      #activeStatus {
+        font-size: 13px;
+        color: gray;
+        margin-top: 16px;
+        [hidden] {
+          display: none;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="tabs-box">
+      <div class="tab-bar" role="tablist">
+        <button
+          type="button"
+          class="tab-btn active"
+          role="tab"
+          aria-selected="true"
+          data-tab="panel-html">
+          HTML5 Specs
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="panel-css">
+          CSS3 Rules
+        </button>
+        <button
+          type="button"
+          class="tab-btn"
+          role="tab"
+          aria-selected="false"
+          data-tab="panel-js">
+          JS DOM Rules
+        </button>
+      </div>
+      <div class="panels">
+        <section class="tab-panel" role="tabpanel" id="panel-html">
+          <h2>HTML5 Publishing Specs</h2>
+          <p>Short Text</p>
+        </section>
+        <section class="tab-panel" role="tabpanel" id="panel-css" hidden>
+          <h2>CSS3 Layout Standards</h2>
+          <p>Short Text</p>
+        </section>
+        <section class="tab-panel" role="tabpanel" id="panel-js" hidden>
+          <h2>Vanilla JS DOM Habits</h2>
+          <p>Short Text</p>
+        </section>
+        <p id="activeStatus">Active Tab: HTML5 Specs</p>
+      </div>
+    </main>
+    <script>
+      let tBtn = document.querySelectorAll(".tab-btn");
+      let tPnl = document.querySelectorAll(".tab-panel");
+      let statusEl = document.getElementById("activeStatus");
+
+      tBtn.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          tBtn.forEach(function (b) {
+            b.classList.remove("active");
+            b.setAttribute("aria-selected", "false");
+          });
+
+          tPnl.forEach(function (pnl) {
+            pnl.hidden = true;
+          });
+
+          btn.classList.add("active");
+          btn.setAttribute("aria-selected", "true");
+
+          let targetBox = document.getElementById(btn.dataset.tab);
+          targetBox.hidden = false;
+
+          statusEl.textContent = "Active Tab: " + btn.textContent.trim();
+        });
+      });
+    </script>
+  </body>
+</html>

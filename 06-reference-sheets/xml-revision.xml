@@ -1,0 +1,154 @@
+﻿<?xml version="1.0" encoding="UTF-8"?>
+<!--
+  1. XML DECLARATION (PROLOG): Must be on line 1 (no blank lines/spaces before it).
+     version="1.0" = XML version; encoding="UTF-8" = supports English, Hindi, symbols.
+
+  NOTE ABOUT XML COMMENTS: Never write double hyphens (two dashes together) inside a comment!
+-->
+
+<!--
+  2. SINGLE ROOT ELEMENT: Exactly ONE outer tag must wrap the whole XML file.
+  3. NAMESPACES (xmlns:prefix): Prevents tag name clashes when combining two XML standards.
+     Below, "pub:" marks publishing metadata tags separately from regular book tags.
+-->
+<library xmlns:pub="https://example.com/publishing" version="2026">
+
+  <!--
+    4. ELEMENTS vs ATTRIBUTES:
+       - Attributes (id, status, lang) hold metadata; values MUST ALWAYS be inside quotes.
+       - Elements (<title>, <author>, <price>) hold the main data/content.
+    5. CASE-SENSITIVITY: <book> and </Book> is an ERROR. Opening & closing case must match.
+  -->
+  <book id="B-101" status="published" lang="en">
+
+    <!-- Namespace prefix in action -->
+    <pub:meta>
+      <pub:isbn>978-0-123456-78-9</pub:isbn>
+      <pub:edition>2</pub:edition>
+    </pub:meta>
+
+    <!-- 6. THE 5 PREDEFINED XML ENTITIES (required so symbols don't break tags):
+            &lt;   = <   (less than)
+            &gt;   = >   (greater than)
+            &amp;  = &   (ampersand)
+            &quot; = "   (double quote)
+            &apos; = '   (single quote / apostrophe)
+    -->
+    <title>HTML &amp; CSS: Learning &lt;div&gt; vs &quot;Semantic&quot; &apos;Tags&apos;</title>
+
+    <authors>
+      <author role="lead">Kaustav Chamola</author>
+      <author role="editor">A. Sharma</author>
+    </authors>
+
+    <price currency="INR">499</price>
+
+    <!-- 7. EMPTY / SELF-CLOSING TAG: Every tag MUST close, even if empty! -->
+    <page-break/>
+    <in-stock value="true"/>
+
+    <!-- 8. MIXED CONTENT (Why publishing uses XML instead of JSON):
+            Text and inline formatting tags sit together cleanly inside one paragraph!
+            PROPER NESTING: Open inside, close inside first (<b><i>Hi</i></b>). -->
+    <summary>
+      This guide covers <bold><italic>core markup</italic></bold> and real-world workflows.
+    </summary>
+
+    <!-- 9. CDATA SECTION: Character Data.
+            Everything inside <![CDATA[ ... ]]> is treated as PLAIN TEXT, NOT XML tags!
+            Great for code snippets containing <, >, and & without escaping each one. -->
+    <code-sample><![CDATA[
+      if (score >= 45 && score < 100) {
+        console.log("Pass: <b>" + score + "</b>");
+      }
+    ]]></code-sample>
+
+  </book>
+
+  <!-- 10. MINI JOURNAL ARTICLE (Standard Digital Publishing Structure, JATS-style) -->
+  <article id="J-202" status="draft">
+    <front>
+      <title>Accessibility in Modern Publishing</title>
+      <abstract>Short overview of WCAG 2.1 AA and structured XML.</abstract>
+    </front>
+    <body>
+      <sec id="s1">
+        <heading>Introduction</heading>
+        <!-- <xref> cross-references a figure/table by matching its id -->
+        <p>As shown in <xref ref-type="fig" rid="fig1">Figure 1</xref>, clean XML feeds print, web, and ePub.</p>
+        <fig id="fig1">
+          <caption-text>Single-source XML publishing pipeline.</caption-text>
+        </fig>
+      </sec>
+    </body>
+  </article>
+
+  <!--
+    ===========================================================================
+    11. WELL-FORMED vs VALID XML (#1 XML Interview Question!)
+    ===========================================================================
+    - WELL-FORMED XML: Obeys all 5 syntax rules:
+        1) One single root element
+        2) Every tag closed (including self-closing <tag/>)
+        3) Case-sensitive matching (<Book> != <book>)
+        4) Proper nesting (<b><i></i></b>)
+        5) Quoted attributes + escaped entities (&amp; &lt; &gt; &quot; &apos;)
+    - VALID XML: Is WELL-FORMED + obeys a rulebook (DTD or XSD) defining
+      which tags, attributes, and order are allowed!
+
+    ===========================================================================
+    12. DTD (Document Type Definition) = Older Rulebook + Custom Entities
+    ===========================================================================
+    Defines allowed tag structure and custom publishing symbols (entities):
+
+      <!DOCTYPE library [
+        <!ELEMENT book (title, author, price)>
+        <!ELEMENT title (#PCDATA)>        (#PCDATA = Parsed Character Data / text)
+        <!ELEMENT author (#PCDATA)>
+        <!ELEMENT price (#PCDATA)>
+        <!ATTLIST book id ID #REQUIRED>   (id attribute is mandatory)
+        <!ENTITY copy "&#169;">           (Custom entity for copyright symbol)
+      ]>
+
+    Weakness of DTD: Does NOT check data types (e.g., can't force price to be a number!).
+
+    ===========================================================================
+    13. XSD (XML Schema Definition) = Modern XML-Based Rulebook
+    ===========================================================================
+    Better than DTD because it IS written in XML AND checks exact data types:
+
+      <xs:element name="price" type="xs:integer"/>
+      <xs:element name="publishDate" type="xs:date"/>
+      <xs:element name="title" type="xs:string"/>
+
+    ===========================================================================
+    14. XPATH = Finding Nodes & Attributes (Like CSS Selectors for XML!)
+    ===========================================================================
+    Against this file:
+      /library/book/title                -> Selects <title> inside <book> inside <library>
+      //author                           -> Selects ALL <author> tags anywhere in the file
+      /library/book[1]/authors/author[1] -> Selects the FIRST author of the FIRST book
+      //book[@status="published"]        -> Selects <book> where status="published"
+      //@id                              -> Selects ALL id attributes anywhere
+
+    ===========================================================================
+    15. XSLT = Converting XML into HTML (or Another XML / ePub Format)
+    ===========================================================================
+      <xsl:template match="/">
+        <html>
+          <body>
+            <xsl:for-each select="library/book">
+              <h2><xsl:value-of select="title"/></h2>
+            </xsl:for-each>
+          </body>
+        </html>
+      </xsl:template>
+
+    ===========================================================================
+    16. XML vs JSON (1-Line Difference)
+    ===========================================================================
+    - XML:  Best for DOCUMENTS (books, journals, mixed text + inline tags, DTD/XSD).
+    - JSON: Best for WEB APIs & WEBHOOKS (shorter, faster, native to JavaScript).
+  -->
+
+</library>

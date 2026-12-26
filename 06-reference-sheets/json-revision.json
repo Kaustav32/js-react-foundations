@@ -1,0 +1,100 @@
+﻿{
+  "whyNoRealComments": "Strict .json files DO NOT allow // or /* */ comments! Adding comments breaks JSON.parse(). Use keys like this note when demonstrating rules inside JSON.",
+
+  "fiveStrictJsonRules": [
+    "1. Keys MUST use double quotes (\"name\", never name or 'name').",
+    "2. Strings MUST use double quotes (\"Delhi\", never 'Delhi').",
+    "3. NO trailing commas after the last item in an object {} or array [].",
+    "4. NO comments (// or /* */ are invalid in JSON).",
+    "5. NO undefined, NaN, Infinity, functions, or raw JS Date objects — only the 6 valid types below."
+  ],
+
+  "sixValidDataTypes": {
+    "string": "Kaustav Chamola",
+    "numberInteger": 2026,
+    "numberDecimal": 8.8,
+    "numberNegative": -5,
+    "booleanTrue": true,
+    "booleanFalse": false,
+    "nullValue": null,
+    "arrayExample": ["HTML5", "CSS3", "JavaScript", "XML", "JSON"],
+    "objectExample": {
+      "city": "Delhi NCR",
+      "relocateToNoida": true
+    }
+  },
+
+  "stringEscapingExamples": {
+    "doubleQuote": "He said \"semantic HTML matters\"",
+    "backslash": "C:\\Users\\kaust\\Study",
+    "newLineAndTab": "Line 1\n\tLine 2 (indented)",
+    "unicodeSymbol": "Copyright \u00A9 2026"
+  },
+
+  "arrayOfObjects": [
+    { "id": 1, "skill": "HTML5", "ready": true },
+    { "id": 2, "skill": "CSS3", "ready": true },
+    { "id": 3, "skill": "WCAG/ARIA", "ready": true },
+    { "id": 4, "skill": "XML", "ready": true }
+  ],
+
+  "makeWebhookPayloadExample": {
+    "event": "lead_submitted",
+    "source": "Web Contact Form",
+    "timestamp": "2026-12-20T13:30:00+05:30",
+    "lead": {
+      "name": "Ravi Kumar",
+      "email": "ravi@example.com",
+      "service": "Web Accessibility Audit",
+      "consent": true
+    }
+  },
+
+  "jsonLdSeoExample": {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Kaustav Chamola",
+    "jobTitle": "Web Developer",
+    "knowsAbout": ["HTML5", "CSS3", "JavaScript", "Web Accessibility", "JSON", "XML"]
+  },
+
+  "sameBookAsXmlComparison": {
+    "id": "B-101",
+    "status": "published",
+    "lang": "en",
+    "isbn": "978-0-123456-78-9",
+    "edition": 2,
+    "title": "HTML & CSS: Learning <div> vs \"Semantic\" 'Tags'",
+    "authors": [
+      { "role": "lead", "name": "Kaustav Chamola" },
+      { "role": "editor", "name": "A. Sharma" }
+    ],
+    "price": 499,
+    "currency": "INR",
+    "inStock": true,
+    "note": "Notice JSON doesn't need &amp; or &lt; escaping for HTML/XML symbols — only \" and \\ need escaping! For mixed inline text (<bold>word</bold>), XML is still better."
+  },
+
+  "commonBrokenJsonTraps": [
+    "BAD: { name: \"Kaustav\" }           -> FIX: { \"name\": \"Kaustav\" } (quote keys)",
+    "BAD: { \"city\": 'Noida' }           -> FIX: { \"city\": \"Noida\" } (double quotes only)",
+    "BAD: [\"HTML\", \"CSS\",]             -> FIX: [\"HTML\", \"CSS\"] (remove trailing comma)",
+    "BAD: { \"a\": 1 } // comment         -> FIX: remove // comment",
+    "BAD: { \"x\": undefined }            -> FIX: { \"x\": null }",
+    "BAD: { \"fn\": () => {} }            -> FIX: functions cannot exist in JSON",
+    "BAD: { \"active\": True }            -> FIX: lowercase true / false / null"
+  ],
+
+  "essentialJsMethods": {
+    "stringify": "JSON.stringify(obj) -> Converts JS object into a JSON string (use for localStorage.setItem & fetch POST body).",
+    "prettyPrint": "JSON.stringify(obj, null, 2) -> Same, formatted with 2-space indentation for readability.",
+    "parse": "JSON.parse(str) -> Converts a JSON string back into a live JS object (wrap in try/catch!).",
+    "fetchRead": "const data = await res.json(); -> Reads HTTP response body and parses JSON automatically.",
+    "mimeType": "Content-Type: application/json"
+  },
+
+  "xmlVsJsonQuickSummary": {
+    "jsonBestFor": "Web APIs, webhooks (Make.com), localStorage, config files, JSON-LD SEO (shorter, faster, native to JS).",
+    "xmlBestFor": "Publishing documents like books/journals (mixed text + inline tags, attributes, comments, CDATA, DTD/XSD validation)."
+  }
+}

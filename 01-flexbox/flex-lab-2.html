@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        padding: 32px 16px;
+        line-height: 1.5;
+      }
+
+      .pricing-row {
+        display: flex;
+        flex-direction: row;
+        justify-content: center;
+        max-width: 960px;
+        margin: 0 auto;
+        gap: 20px;
+        align-items: stretch;
+      }
+      .pro-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      mark {
+        /* display: flex; */
+        background: gold;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        align-self: center;
+      }
+      .plan-card {
+        display: flex;
+        background-color: white;
+        padding: 24px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+        flex: 1;
+        flex-direction: column;
+        gap: 12px;
+      }
+      .plan-card.pro {
+        flex: 1.4;
+        border: 2px solid navy;
+      }
+      .plan-card ul {
+        margin-left: 18px;
+      }
+      .plan-btn {
+        background-color: navy;
+        color: white;
+        padding: 10px 16px;
+        border: none;
+        border-radius: 6px;
+        margin-top: auto;
+      }
+      @media (max-width: 700px) {
+        .pricing-row {
+          flex-direction: column;
+        }
+        .plan-card {
+          flex: auto;
+        }
+        .plan-card.pro {
+          order: -1;
+        }
+      }
+      .price {
+        text-decoration: none;
+      }
+      ins {
+        text-decoration: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <section class="pricing-row">
+        <article class="plan-card">
+          <h2>Starter</h2>
+          <p class="price">₹299/mo</p>
+          <ul>
+            <li>5 EPUB Files</li>
+            <li>Email Support</li>
+          </ul>
+          <button type="button" class="plan-btn">Choose Plan</button>
+        </article>
+        <article class="plan-card pro">
+          <div class="pro-header">
+            <h2>Pro</h2>
+            <mark class="popular-tag"> Most Popular</mark>
+          </div>
+          <p class="price"><del>₹999</del> <ins>₹599</ins>/mo</p>
+          <ul>
+            <li>Unlimited EPUB &amp; XML</li>
+            <li>Priority Validation</li>
+            <li>Auto Accessibility Check</li>
+            <li>Dedicated Sandbox</li>
+          </ul>
+          <button type="button" class="plan-btn">Choose Pro</button>
+        </article>
+        <article class="plan-card">
+          <h2>Team</h2>
+          <p class="price">₹1,299/mo</p>
+          <ul>
+            <li>25 Editors</li>
+            <li>Dedicated Lead</li>
+          </ul>
+          <button type="button" class="plan-btn">Choose Plan</button>
+        </article>
+      </section>
+    </main>
+  </body>
+</html>

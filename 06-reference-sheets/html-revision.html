@@ -1,0 +1,654 @@
+﻿<!doctype html>
+<!-- 1. DOCTYPE tells browser to use modern HTML5 standards (prevents old "quirks mode"). -->
+<html lang="en">
+  <head>
+    <!-- <head> holds metadata for browser & search engines — NOT visible on the page! -->
+    <meta charset="UTF-8" />
+    <!-- Supports English, Hindi, symbols -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <!-- Mobile scaling -->
+    <title>HTML5 Quick Revision Sheet</title>
+
+    <!-- Basic SEO & Social Meta Tags -->
+    <meta
+      name="description"
+      content="Clean HTML5 revision sheet for modern HTML5 and digital publishing workflows." />
+    <meta name="robots" content="index, follow" />
+    <meta property="og:title" content="HTML5 Quick Revision Sheet" />
+    <meta
+      property="og:description"
+      content="Every core HTML5 tag explained with simple comments." />
+
+    <!-- Favicon (inline SVG so zero 404 errors). External CSS uses: <link rel="stylesheet" href="style.css"> -->
+    <link
+      rel="icon"
+      href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' fill='%231d4ed8'/><text x='3' y='13' fill='white' font-size='12'>H</text></svg>" />
+
+    <!-- SCRIPT LOADING (Classic Interview Question!):
+       - Normal <script>         : Stops HTML parsing to download & run immediately.
+       - <script async src="...">: Downloads in background, INTERRUPTS HTML to run once ready (order NOT guaranteed).
+       - <script defer src="...">: Downloads in background, WAITS until HTML finishes parsing (order IS guaranteed — best default!).
+  -->
+
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background: #f8fafc;
+        color: #1e293b;
+        line-height: 1.55;
+        max-width: 860px;
+        margin: 0 auto;
+        padding: 20px;
+      }
+      section,
+      article,
+      aside,
+      header,
+      footer {
+        background: #fff;
+        border: 1px solid #cbd5e1;
+        border-radius: 8px;
+        padding: 16px;
+        margin-bottom: 18px;
+      }
+      nav a {
+        margin-right: 12px;
+        color: #1d4ed8;
+        font-weight: bold;
+      }
+      .tag-row {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+      }
+      .inline-demo {
+        background: #dbeafe;
+        padding: 2px 6px;
+        border-radius: 3px;
+      }
+      .block-demo {
+        background: #e2e8f0;
+        padding: 6px;
+        margin: 4px 0;
+        border-radius: 3px;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        margin-top: 8px;
+      }
+      caption {
+        font-weight: bold;
+        text-align: left;
+        margin-bottom: 6px;
+      }
+      th,
+      td {
+        border: 1px solid #cbd5e1;
+        padding: 6px 10px;
+        text-align: left;
+      }
+      th {
+        background: #f1f5f9;
+      }
+      tfoot td {
+        font-weight: bold;
+        background: #f8fafc;
+      }
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+        gap: 10px;
+      }
+      .field label {
+        display: block;
+        font-size: 13px;
+        font-weight: bold;
+        margin-bottom: 2px;
+      }
+      .field input,
+      .field select,
+      .field textarea {
+        padding: 6px;
+        border: 1px solid #64748b;
+        border-radius: 4px;
+        width: 100%;
+        box-sizing: border-box;
+      }
+      button {
+        background: #1d4ed8;
+        color: #fff;
+        border: none;
+        padding: 7px 14px;
+        border-radius: 4px;
+        cursor: pointer;
+      }
+      dialog {
+        border: 1px solid #94a3b8;
+        border-radius: 8px;
+        padding: 18px;
+        max-width: 360px;
+      }
+      dialog::backdrop {
+        background: rgba(15, 23, 42, 0.55);
+      }
+      pre {
+        background: #0f172a;
+        color: #e2e8f0;
+        padding: 10px;
+        border-radius: 6px;
+        overflow-x: auto;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- ==================== 1. SEMANTIC LAYOUT & LANDMARKS ==================== -->
+    <!-- Full ARIA/WCAG widgets (tabs, live regions, sr-only) live in wcag-aria-revision.html -->
+    <header>
+      <h1>HTML5 Core Revision Sheet</h1>
+      <nav aria-label="Section jumps">
+        <a href="#text">Text</a>
+        <a href="#links">Links</a>
+        <a href="#media">Media</a>
+        <a href="#tables">Tables</a>
+        <a href="#forms">Forms</a>
+        <a href="#interactive">Interactive</a>
+      </nav>
+    </header>
+
+    <main>
+      <section>
+        <h2>1. Semantic Layout: Block vs Inline</h2>
+        <!-- <section>  = Groups related content under a heading.
+           <article>  = Self-contained content that makes sense alone (blog post, news card).
+           <aside>    = Side content related indirectly (sidebar, tips). -->
+        <article>
+          <h3>Block vs Inline Elements</h3>
+          <!-- Block (<div>, <p>, <section>): starts on a new line, takes full available width -->
+          <div class="block-demo">
+            &lt;div&gt; is a BLOCK element (full width, new line)
+          </div>
+          <!-- Inline (<span>, <a>, <strong>): stays on the same line, fits only its content -->
+          <p>
+            This uses <span class="inline-demo">&lt;span&gt; inline</span> right
+            inside a sentence.
+          </p>
+        </article>
+      </section>
+
+      <!-- ==================== 2. TEXT, PUBLISHING TAGS & ENTITIES ==================== -->
+      <section id="text">
+        <h2>2. Headings, Text Formatting, Publishing Tags &amp; Entities</h2>
+        <!-- Headings h1 (main title) down to h6 — never skip levels just for font size! -->
+        <p>
+          <strong>strong (important meaning)</strong> vs
+          <b>b (bold look only)</b><br />
+          <!-- <br> = line break -->
+          <em>em (stressed meaning)</em> vs
+          <i>i (italic / foreign / tech term)</i><br />
+          <mark>highlighted</mark> · <small>fine print</small> ·
+          <del>old price 999</del> <ins>new price 499</ins> · H<sub>2</sub>O
+          (subscript) · x<sup>2</sup> (superscript)
+          <!-- Great for footnotes & math! -->
+        </p>
+        <hr />
+        <!-- Thematic horizontal divider -->
+
+        <blockquote cite="https://example.com">
+          Clean semantic HTML makes web, ePub, and accessibility pipelines
+          effortless.
+          <cite>— Publishing Rule</cite>
+        </blockquote>
+        <p>Inline quote: <q>Structure before style.</q></p>
+        <p>
+          <abbr title="HyperText Markup Language">HTML</abbr> revision updated
+          on <time datetime="2026-12-20">Dec 20, 2026</time>.
+        </p>
+        <address>Contact: contact@example.com | Delhi NCR</address>
+
+        <!-- <pre> preserves exact spaces/newlines; <code> marks inline/block source code -->
+        <pre><code>const ready = true; // &lt;pre&gt; + &lt;code&gt;</code></pre>
+
+        <!-- Common HTML Entities (crucial for publishing!):
+           &nbsp; = non-breaking space  | &copy; = © | &mdash; = — | &ndash; = –
+           &lt; = < | &gt; = > | &amp; = & | &quot; = " -->
+        <p>
+          Entities: A&nbsp;B | &copy; 2026 | Long&mdash;dash | Range 1&ndash;5 |
+          &lt;tag&gt; &amp; &quot;quote&quot;
+        </p>
+      </section>
+
+      <!-- ==================== 3. LINKS & FILE PATHS ==================== -->
+      <section id="links">
+        <h2>3. Links &amp; File Paths</h2>
+        <p class="tag-row">
+          <a href="#forms">Jump to #forms (in-page anchor)</a>
+          <a href="./wcag-aria-revision.html">./same-folder</a>
+          <!-- Parent folder: ../index.html | Site root: /about.html -->
+          <a href="mailto:test@example.com">mailto:</a>
+          <a href="tel:+919999999999">tel:</a>
+          <!-- rel="noopener noreferrer" prevents opened tab from accessing window.opener (security!) -->
+          <a
+            href="https://example.com"
+            target="_blank"
+            rel="noopener noreferrer"
+            >New tab (safe)</a
+          >
+          <a href="data:text/plain,Hello" download="note.txt">download</a>
+        </p>
+      </section>
+
+      <!-- ==================== 4. IMAGES, MEDIA, SVG vs CANVAS ==================== -->
+      <section id="media">
+        <h2>4. Images, Media, SVG vs Canvas &amp; iframe</h2>
+
+        <!-- width + height reserves space before image loads (prevents layout shift / CLS!).
+           loading="lazy" defers off-screen image download for faster page speed. -->
+        <figure>
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='44'%3E%3Crect width='160' height='44' fill='%231d4ed8'/%3E%3Ctext x='18' y='28' fill='white' font-size='15'%3ELazy Image%3C/text%3E%3C/svg%3E"
+            alt="Blue sample banner reading Lazy Image"
+            width="160"
+            height="44"
+            loading="lazy" />
+          <figcaption>
+            &lt;figure&gt; + &lt;figcaption&gt; pairs media with its caption.
+          </figcaption>
+        </figure>
+
+        <!-- <picture> serves different images based on screen width, with <img> as fallback -->
+        <picture>
+          <source
+            media="(min-width: 800px)"
+            srcset="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='36'%3E%3Crect width='220' height='36' fill='%230f766e'/%3E%3Ctext x='14' y='24' fill='white' font-size='14'%3EDesktop Source (&gt;=800px)%3C/text%3E%3C/svg%3E" />
+          <img
+            src="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='170' height='36'%3E%3Crect width='170' height='36' fill='%23b45309'/%3E%3Ctext x='14' y='24' fill='white' font-size='14'%3EMobile Fallback%3C/text%3E%3C/svg%3E"
+            alt="Responsive picture demo" />
+        </picture>
+
+        <!-- SVG vs CANVAS (Classic Interview Question!):
+           - <svg>    = Vector math (XML inside HTML); stays razor-sharp at ANY zoom! Best for icons/logos.
+           - <canvas> = Pixel grid drawn by JS; blurs if stretched. Best for games/charts/animations. -->
+        <div class="tag-row" style="margin: 10px 0">
+          <svg
+            width="90"
+            height="44"
+            role="img"
+            aria-label="SVG sharp vector circle">
+            <circle cx="22" cy="22" r="18" fill="#2563eb" />
+            <text x="48" y="27" font-size="13" fill="#1e293b">SVG</text>
+          </svg>
+          <canvas
+            id="demo-canvas"
+            width="120"
+            height="44"
+            style="border: 1px solid #94a3b8"
+            >Fallback text</canvas
+          >
+        </div>
+
+        <!-- Audio & Video syntax (commented sources to avoid 404 console errors):
+           <audio controls><source src="clip.mp3" type="audio/mpeg"></audio>
+           <video controls poster="thumb.jpg" width="320">
+             <source src="demo.mp4" type="video/mp4">
+             <track kind="captions" src="en.vtt" srclang="en" label="English" default>
+           </video>
+      -->
+
+        <!-- <iframe> embeds another HTML page; ALWAYS give title & sandbox restrictions -->
+        <iframe
+          title="Inline iframe demo"
+          sandbox=""
+          width="280"
+          height="50"
+          srcdoc="<p style='font-family:Arial;margin:8px;font-size:13px;'>Safe sandboxed iframe</p>"></iframe>
+      </section>
+
+      <!-- ==================== 5. LISTS & PUBLISHING TABLES ==================== -->
+      <section id="tables">
+        <h2>5. Lists &amp; Advanced Tables</h2>
+        <div class="tag-row" style="align-items: flex-start; gap: 28px">
+          <ul>
+            <li>Unordered item</li>
+            <li>Bullet list</li>
+          </ul>
+          <ol type="A" start="1">
+            <li>Ordered A</li>
+            <li>Ordered B</li>
+          </ol>
+          <!-- <dl> Definition List — heavily used in glossaries & textbooks! -->
+          <dl>
+            <dt><strong>ePub</strong></dt>
+            <dd>Zipped XHTML + CSS + XML digital book format.</dd>
+          </dl>
+        </div>
+
+        <table>
+          <caption>
+            Publishing Schedule (colspan + rowspan + thead/tbody/tfoot)
+          </caption>
+          <thead>
+            <tr>
+              <th scope="col">Team</th>
+              <th scope="col" colspan="2">Tasks (colspan="2")</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <th scope="row" rowspan="2">HTML (rowspan="2")</th>
+              <td>Semantic Cleanup</td>
+              <td>WCAG Audit</td>
+            </tr>
+            <tr>
+              <td>ePub Styling</td>
+              <td>Table QA</td>
+            </tr>
+          </tbody>
+          <tfoot>
+            <tr>
+              <td colspan="3">Total Tasks Shown: 4</td>
+            </tr>
+          </tfoot>
+        </table>
+      </section>
+
+      <!-- ==================== 6. COMPLETE FORMS & VALIDATION ==================== -->
+      <section id="forms">
+        <h2>6. Forms, Input Types &amp; Validation</h2>
+
+        <!-- GET vs POST:
+           - GET : Appends data to URL (?q=html). Bookmarkable; NEVER use for passwords/sensitive data!
+           - POST: Sends data inside HTTP request body. Safer for logins, forms, & uploads. -->
+        <form
+          action="#forms"
+          method="post"
+          onsubmit="
+            event.preventDefault();
+            document.getElementById('form-note').textContent =
+              'Form checked (demo only)!';
+          ">
+          <fieldset>
+            <legend>Core Input Types &amp; Attributes</legend>
+            <div class="form-grid">
+              <!-- Missing name=""? Browser will NOT send that field to the server! -->
+              <div class="field">
+                <label for="f-text">text (required + minlength)</label
+                ><input
+                  id="f-text"
+                  name="fullname"
+                  type="text"
+                  placeholder="Your name"
+                  required
+                  minlength="2"
+                  maxlength="40"
+                  autocomplete="name" />
+              </div>
+              <div class="field">
+                <label for="f-email">email</label
+                ><input
+                  id="f-email"
+                  name="email"
+                  type="email"
+                  placeholder="a@b.com" />
+              </div>
+              <div class="field">
+                <label for="f-pw">password (pattern regex)</label
+                ><input
+                  id="f-pw"
+                  name="pw"
+                  type="password"
+                  pattern="[A-Za-z0-9]{6,}"
+                  title="6+ letters/digits" />
+              </div>
+              <div class="field">
+                <label for="f-num">number (min/max)</label
+                ><input
+                  id="f-num"
+                  name="age"
+                  type="number"
+                  min="18"
+                  max="65"
+                  value="22" />
+              </div>
+              <div class="field">
+                <label for="f-tel">tel</label
+                ><input
+                  id="f-tel"
+                  name="phone"
+                  type="tel"
+                  placeholder="9876543210" />
+              </div>
+              <div class="field">
+                <label for="f-url">url</label
+                ><input
+                  id="f-url"
+                  name="site"
+                  type="url"
+                  placeholder="https://example.com" />
+              </div>
+              <div class="field">
+                <label for="f-date">date</label
+                ><input id="f-date" name="start" type="date" />
+              </div>
+              <div class="field">
+                <label for="f-search">search</label
+                ><input
+                  id="f-search"
+                  name="q"
+                  type="search"
+                  placeholder="Search..." />
+              </div>
+              <div class="field">
+                <label for="f-file">file (multiple + accept)</label
+                ><input
+                  id="f-file"
+                  name="docs"
+                  type="file"
+                  multiple
+                  accept=".pdf,.html" />
+              </div>
+              <div class="field">
+                <label for="f-range">range</label
+                ><input
+                  id="f-range"
+                  name="score"
+                  type="range"
+                  min="0"
+                  max="100"
+                  value="80" />
+              </div>
+
+              <!-- readonly vs disabled (#1 Form Interview Question!):
+                 - readonly: Cannot edit, CAN focus/select, VALUE IS SENT on form submit!
+                 - disabled: Cannot edit, CANNOT focus, grayed out, VALUE IS NOT SENT on submit! -->
+              <div class="field">
+                <label for="f-ro">readonly (IS submitted)</label
+                ><input
+                  id="f-ro"
+                  name="code"
+                  type="text"
+                  value="APT-01"
+                  readonly />
+              </div>
+              <div class="field">
+                <label for="f-dis">disabled (NOT submitted)</label
+                ><input
+                  id="f-dis"
+                  name="locked"
+                  type="text"
+                  value="SKIPPED"
+                  disabled />
+              </div>
+
+              <!-- <select> + <optgroup> -->
+              <div class="field">
+                <label for="f-dept">select + optgroup</label>
+                <select id="f-dept" name="dept">
+                  <optgroup label="Semi-Tech">
+                    <option value="html">HTML / ePub</option>
+                    <option value="a11y">Accessibility</option>
+                  </optgroup>
+                </select>
+              </div>
+
+              <!-- <datalist> links to input via list="..." for autocomplete suggestions -->
+              <div class="field">
+                <label for="f-city">datalist (list="cities")</label>
+                <input
+                  id="f-city"
+                  name="city"
+                  list="cities"
+                  placeholder="Type city..." />
+                <datalist id="cities">
+                  <option value="Noida"></option>
+                  <option value="Dehradun"></option>
+                  <option value="Delhi"></option>
+                </datalist>
+              </div>
+
+              <div class="field">
+                <label for="f-bio">textarea</label
+                ><textarea
+                  id="f-bio"
+                  name="bio"
+                  rows="2"
+                  placeholder="Short note"></textarea>
+              </div>
+            </div>
+
+            <input type="hidden" name="token" value="demo-123" />
+            <!-- Hidden value sent silently -->
+            <p>
+              <label
+                ><input type="checkbox" name="agree" value="yes" checked />
+                checkbox</label
+              >
+              <label style="margin-left: 14px"
+                ><input type="radio" name="shift" value="day" checked /> radio
+                (Day)</label
+              >
+              <label style="margin-left: 8px"
+                ><input type="radio" name="shift" value="night" /> radio
+                (Night)</label
+              >
+            </p>
+            <p>
+              <button type="submit">submit</button>
+              <button
+                type="button"
+                onclick="alert('type=button does NOT submit form')">
+                button
+              </button>
+              <button type="reset">reset</button>
+              <span
+                id="form-note"
+                style="
+                  margin-left: 10px;
+                  font-weight: bold;
+                  color: #047857;
+                "></span>
+            </p>
+          </fieldset>
+        </form>
+      </section>
+
+      <!-- ==================== 7. NATIVE INTERACTIVE & GLOBAL ATTRIBUTES ==================== -->
+      <section id="interactive">
+        <h2>7. Native Interactive Tags &amp; Global Attributes</h2>
+
+        <!-- <details> + <summary> = zero-JS native accordion! -->
+        <details>
+          <summary>
+            Click me (&lt;details&gt; + &lt;summary&gt; accordion)
+          </summary>
+          <p>Built straight into HTML5 — no JavaScript needed.</p>
+        </details>
+
+        <!-- <progress> = task completion bar | <meter> = scalar measurement inside a range -->
+        <p style="margin-top: 10px">
+          <label for="prog">progress (70% task):</label>
+          <progress id="prog" value="70" max="100">70%</progress>
+          <label for="met" style="margin-left: 14px">meter (8/10 score):</label>
+          <meter id="met" value="0.8" min="0" max="1">80%</meter>
+        </p>
+
+        <!-- Native <dialog> handles Escape key & focus trapping automatically with .showModal()! -->
+        <button
+          type="button"
+          onclick="document.getElementById('d').showModal()">
+          Open &lt;dialog&gt;
+        </button>
+        <dialog id="d">
+          <p>
+            Native HTML5 <code>&lt;dialog&gt;</code> — press
+            <strong>Esc</strong> to close!
+          </p>
+          <button type="button" onclick="document.getElementById('d').close()">
+            Close
+          </button>
+        </dialog>
+
+        <!-- <template> holds hidden HTML cloned later by JS (not rendered on load) -->
+        <template id="card-tpl"><p>Reusable blueprint</p></template>
+
+        <!-- Global attributes work on almost ANY tag:
+           id (unique!) | class (reusable) | data-* (custom JS data) | hidden | title | contenteditable | draggable -->
+        <p
+          id="unique-note"
+          class="inline-demo"
+          data-role="demo"
+          title="Tooltip on hover"
+          contenteditable="true"
+          draggable="true">
+          Editable &amp; draggable text (hover for <code>title</code> tooltip,
+          stores <code>data-role="demo"</code>).
+        </p>
+        <p hidden>This text is hidden via the global hidden attribute.</p>
+      </section>
+    </main>
+
+    <aside>
+      <h3>Quick Bonus Reference</h3>
+      <p>
+        <strong>Storage:</strong> <code>localStorage</code> (~5 MB, stays after
+        closing tab) · <code>sessionStorage</code> (~5 MB, clears when tab
+        closes) · <code>cookies</code> (~4 KB, sent with HTTP requests).
+      </p>
+      <p>
+        <strong>HTML5 vs XHTML:</strong> HTML5 is forgiving; XHTML is HTML
+        written with strict XML rules (lowercase tags, every tag closed, quoted
+        attributes, proper nesting).
+      </p>
+      <p>
+        <strong>Deprecated (NEVER use):</strong> <code>&lt;font&gt;</code>,
+        <code>&lt;center&gt;</code>, <code>&lt;marquee&gt;</code>,
+        <code>&lt;big&gt;</code>, <code>&lt;frame&gt;</code>,
+        <code>&lt;strike&gt;</code>.
+      </p>
+      <p>
+        <strong>Rare tags skipped on purpose:</strong>
+        <code>&lt;ruby&gt;</code>, <code>&lt;bdo&gt;</code>,
+        <code>&lt;wbr&gt;</code>, <code>&lt;samp&gt;</code>,
+        <code>&lt;map&gt;/&lt;area&gt;</code>.
+      </p>
+    </aside>
+
+    <footer>
+      <p>
+        HTML5 Revision Sheet — paired with <code>wcag-aria-revision.html</code>,
+        <code>xml-revision.xml</code>, and <code>json-revision.json</code>.
+      </p>
+    </footer>
+
+    <script>
+      // Tiny 3-line Canvas drawing so the <canvas> box visibly renders
+      const ctx = document.getElementById("demo-canvas").getContext("2d");
+      ctx.fillStyle = "#0f766e";
+      ctx.fillRect(8, 8, 28, 28);
+      ctx.fillStyle = "#1e293b";
+      ctx.font = "13px Arial";
+      ctx.fillText("Canvas", 46, 27);
+    </script>
+  </body>
+</html>

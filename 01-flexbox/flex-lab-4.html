@@ -1,0 +1,203 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        line-height: 1.5;
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+      }
+      .top-nav {
+        background-color: navy;
+        color: white;
+        padding: 14px 24px;
+        display: flex;
+        flex-direction: row;
+        align-items: center;
+        gap: 16px;
+      }
+      .logo {
+        font-weight: bold;
+      }
+      a {
+        color: white;
+        text-decoration: none;
+      }
+      .sign-btn {
+        background-color: white;
+        color: navy;
+        font-weight: bold;
+        padding: 8px 14px;
+        border: none;
+        border-radius: 6px;
+        margin-left: auto;
+      }
+      .side-panel {
+        /* max-width: 200px; */
+        flex: 0 0 200px;
+        background-color: white;
+        border-right: 1px solid lightgray;
+        padding: 20px;
+      }
+      h2 {
+        font-size: 16px;
+        margin-bottom: 12px;
+      }
+      .tag-list {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+      }
+      .tag {
+        background-color: whitesmoke;
+        border: 1px solid lightgray;
+        padding: 6px 10px;
+        border-radius: 4px;
+        font-size: 13px;
+      }
+      .shell {
+        display: flex;
+        flex-direction: row;
+        flex: 1;
+      }
+      .main-panel {
+        padding: 24px;
+        flex: 1;
+      }
+      .tiers {
+        display: flex;
+        flex-direction: row;
+        gap: 20px;
+      }
+      .tier {
+        display: flex;
+        flex: 1;
+        flex-direction: column;
+        gap: 12px;
+        background-color: white;
+        padding: 20px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+      }
+      .tier-btn {
+        background-color: navy;
+        color: white;
+        padding: 10px;
+        border: none;
+        border-radius: 6px;
+        margin-top: auto;
+      }
+      .tier ul {
+        margin-left: 18px;
+      }
+      .tier.pro {
+        flex: 1.5;
+        border: 2px solid navy;
+      }
+
+      .rec-tag {
+        background: gold;
+        padding: 2px 8px;
+        border-radius: 4px;
+        font-size: 12px;
+        align-self: center;
+      }
+      ins {
+        text-decoration: none;
+        font-weight: bold;
+      }
+      .site-footer {
+        background-color: navy;
+        color: white;
+        padding: 14px 24px;
+        text-align: center;
+      }
+      .pro-top {
+        display: flex;
+        justify-content: space-between;
+        align-items: flex-start;
+        gap: 8px;
+      }
+      @media (max-width: 720px) {
+        .shell {
+          flex-direction: column;
+        }
+        .side-panel {
+          flex: auto;
+          border-right: none;
+          border-bottom: 1px solid lightgray;
+        }
+        .tiers {
+          flex: auto;
+          flex-direction: column;
+        }
+        .tier {
+          flex: auto;
+        }
+        .tier.pro {
+          order: -1;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <nav class="top-nav">
+        <span class="logo">DocuSpec Dev</span>
+        <a href="#">Overview</a>
+        <a href="#">Specs</a>
+        <button type="button" class="sign-btn">Sign In</button>
+      </nav>
+    </header>
+    <div class="shell">
+      <aside class="side-panel">
+        <h2>Topics</h2>
+        <div class="tag-list">
+          <span class="tag">HTML5</span>
+          <span class="tag">CSS3</span>
+          <span class="tag">ARIA</span>
+          <span class="tag">JS</span>
+        </div>
+      </aside>
+      <main class="main-panel">
+        <section class="tiers">
+          <article class="tier">
+            <h3>Starter</h3>
+            <p>Free</p>
+            <ul>
+              <li>Basic Check</li>
+            </ul>
+            <button type="button" class="tier-btn">Select</button>
+          </article>
+          <article class="tier pro">
+            <div class="pro-top">
+              <h3>Pro</h3>
+              <mark class="rec-tag">Recommended</mark>
+            </div>
+            <p><del>₹999</del> <ins>₹499</ins>/mo</p>
+            <ul>
+              <li>Full XML Validation</li>
+              <li>Automated ARIA Audit</li>
+              <li>Priority Queue</li>
+            </ul>
+            <button type="button" class="tier-btn">Upgrade Now</button>
+          </article>
+        </section>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <p>&copy; DocuSpec Tech Portal &bull; Built with Pure Flexbox</p>
+    </footer>
+  </body>
+</html>

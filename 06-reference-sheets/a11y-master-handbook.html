@@ -1,0 +1,819 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>A11Y Master Handbook — WCAG 2.2, Section 508, PDF/UA &amp; EPUB 3</title>
+    <style>
+      :root {
+        --bg-0: #09090b;
+        --bg-1: #111114;
+        --bg-2: #17171c;
+        --bg-3: #202028;
+        --border: #26262e;
+        --border-strong: #3a3a46;
+        --text-0: #f4f4f6;
+        --text-1: #a8a8b3;
+        --text-2: #7e7e8a;
+        --emerald: #10b981;
+        --emerald-soft: rgba(16, 185, 129, 0.13);
+        --emerald-border: rgba(16, 185, 129, 0.35);
+        --sky: #38bdf8;
+        --sky-soft: rgba(56, 189, 248, 0.12);
+        --amber: #f59e0b;
+        --amber-soft: rgba(245, 158, 11, 0.12);
+        --rose: #f43f5e;
+        --rose-soft: rgba(244, 63, 94, 0.12);
+        --violet: #a78bfa;
+        --violet-soft: rgba(167, 139, 250, 0.12);
+        --radius: 10px;
+        --radius-sm: 6px;
+        --font-sans: "Segoe UI", system-ui, -apple-system, sans-serif;
+        --font-mono: "Cascadia Code", "JetBrains Mono", "Consolas", monospace;
+      }
+
+      * { box-sizing: border-box; margin: 0; padding: 0; }
+      html, body {
+        min-height: 100vh;
+        background: var(--bg-0);
+        color: var(--text-0);
+        font-family: var(--font-sans);
+        font-size: 14px;
+        line-height: 1.55;
+      }
+      body {
+        background-image:
+          radial-gradient(ellipse 60% 35% at 75% -5%, rgba(56, 189, 248, 0.08), transparent 60%),
+          radial-gradient(ellipse 50% 35% at 15% 100%, rgba(16, 185, 129, 0.07), transparent 60%),
+          radial-gradient(rgba(255, 255, 255, 0.035) 1px, transparent 1px);
+        background-size: 100% 100%, 100% 100%, 24px 24px;
+      }
+      :focus-visible { outline: 2px solid var(--emerald); outline-offset: 2px; }
+      button { font-family: inherit; cursor: pointer; color: inherit; background: none; border: none; }
+      a { color: var(--sky); text-decoration: none; }
+      a:hover { text-decoration: underline; }
+      .mono { font-family: var(--font-mono); }
+
+      .skip-link {
+        position: absolute; left: -999px; top: 8px;
+        background: var(--emerald); color: #04110b; font-weight: 700;
+        padding: 8px 14px; border-radius: var(--radius-sm); z-index: 999;
+      }
+      .skip-link:focus { left: 8px; }
+
+      /* Top Header & Navigation */
+      .topbar {
+        position: sticky; top: 0; z-index: 50;
+        background: rgba(9, 9, 11, 0.88);
+        backdrop-filter: blur(12px);
+        border-bottom: 1px solid var(--border);
+      }
+      .topbar-inner {
+        max-width: 1180px; margin: 0 auto;
+        padding: 14px 24px;
+        display: flex; align-items: center; justify-content: space-between; gap: 16px;
+        flex-wrap: wrap;
+      }
+      .brand { display: flex; align-items: center; gap: 10px; }
+      .brand-badge {
+        font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+        color: #03150e; background: var(--emerald);
+        padding: 3px 8px; border-radius: 5px; letter-spacing: 0.05em;
+      }
+      .brand-name { font-weight: 700; font-size: 14px; }
+      .brand-sub { font-size: 11px; color: var(--text-2); font-family: var(--font-mono); }
+
+      .tabs { display: flex; gap: 6px; flex-wrap: wrap; }
+      .tab-btn {
+        padding: 7px 12px; border-radius: var(--radius-sm);
+        font-size: 12.5px; font-weight: 500; color: var(--text-1);
+        border: 1px solid transparent; transition: all 0.15s;
+      }
+      .tab-btn:hover { background: var(--bg-2); color: var(--text-0); }
+      .tab-btn.active {
+        background: var(--emerald-soft);
+        color: var(--emerald);
+        border-color: var(--emerald-border);
+      }
+
+      /* Main Layout */
+      main { max-width: 1180px; margin: 0 auto; padding: 26px 24px 64px; }
+      .panel { animation: fadeIn 0.2s ease; }
+      @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
+
+      .hero-strip {
+        margin-bottom: 22px;
+      }
+      .eyebrow {
+        font-family: var(--font-mono); font-size: 11px; letter-spacing: 0.08em;
+        color: var(--emerald); text-transform: uppercase; margin-bottom: 4px;
+      }
+      h1 { font-size: 26px; font-weight: 700; letter-spacing: -0.02em; }
+      .lead { color: var(--text-1); font-size: 13.5px; margin-top: 4px; max-width: 780px; }
+
+      .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; margin-bottom: 16px; }
+      .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; margin-bottom: 16px; }
+      .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+
+      .card {
+        background: var(--bg-1); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .card-head {
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        margin-bottom: 12px;
+      }
+      .card h2 { font-size: 14px; font-weight: 700; color: var(--text-0); }
+      .card h3 { font-size: 13px; font-weight: 700; color: var(--text-0); margin-bottom: 6px; }
+      .card ul { margin-left: 17px; color: var(--text-1); font-size: 12.5px; }
+      .card li { margin-bottom: 5px; }
+
+      .pill {
+        display: inline-flex; align-items: center; gap: 4px;
+        padding: 2px 8px; border-radius: 999px;
+        font-family: var(--font-mono); font-size: 10px; font-weight: 700;
+        border: 1px solid var(--border); background: var(--bg-2); color: var(--text-1);
+        white-space: nowrap;
+      }
+      .pill.emerald { color: var(--emerald); background: var(--emerald-soft); border-color: var(--emerald-border); }
+      .pill.sky { color: var(--sky); background: var(--sky-soft); border-color: rgba(56, 189, 248, 0.3); }
+      .pill.amber { color: var(--amber); background: var(--amber-soft); border-color: rgba(245, 158, 11, 0.3); }
+      .pill.rose { color: var(--rose); background: var(--rose-soft); border-color: rgba(244, 63, 94, 0.3); }
+      .pill.violet { color: var(--violet); background: var(--violet-soft); border-color: rgba(167, 139, 250, 0.3); }
+
+      /* POUR Cards */
+      .pour-letter {
+        width: 34px; height: 34px; border-radius: 8px;
+        display: grid; place-items: center;
+        font-family: var(--font-mono); font-size: 18px; font-weight: 800;
+        margin-bottom: 10px;
+      }
+      .pour-p { background: var(--emerald-soft); color: var(--emerald); border: 1px solid var(--emerald-border); }
+      .pour-o { background: var(--sky-soft); color: var(--sky); border: 1px solid rgba(56,189,248,0.35); }
+      .pour-u { background: var(--amber-soft); color: var(--amber); border: 1px solid rgba(245,158,11,0.35); }
+      .pour-r { background: var(--violet-soft); color: var(--violet); border: 1px solid rgba(167,139,250,0.35); }
+
+      /* Live Contrast Checker */
+      .contrast-controls {
+        display: flex; gap: 14px; flex-wrap: wrap; align-items: center; margin-bottom: 14px;
+      }
+      .color-picker-box {
+        display: flex; align-items: center; gap: 8px;
+        background: var(--bg-2); border: 1px solid var(--border);
+        border-radius: var(--radius-sm); padding: 6px 10px;
+      }
+      .color-picker-box input[type="color"] {
+        width: 30px; height: 26px; border: none; background: transparent; cursor: pointer;
+      }
+      .color-hex {
+        width: 78px; background: transparent; border: none; color: var(--text-0);
+        font-family: var(--font-mono); font-size: 12px;
+      }
+      .contrast-preview {
+        border-radius: var(--radius-sm); padding: 18px 20px;
+        border: 1px solid var(--border-strong); margin-bottom: 12px;
+      }
+      .contrast-ratio-big {
+        font-family: var(--font-mono); font-size: 32px; font-weight: 800; letter-spacing: -0.02em;
+      }
+      .pass-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+      .pass-box {
+        background: var(--bg-2); border: 1px solid var(--border);
+        border-radius: var(--radius-sm); padding: 8px 10px; text-align: center;
+      }
+      .pass-box .lbl { font-size: 10.5px; color: var(--text-2); font-family: var(--font-mono); }
+      .pass-box .res { font-size: 12px; font-weight: 700; margin-top: 2px; font-family: var(--font-mono); }
+
+      /* Code Compare */
+      .code-box {
+        background: var(--bg-0); border: 1px solid var(--border);
+        border-radius: var(--radius-sm); padding: 12px 14px;
+        font-family: var(--font-mono); font-size: 12px; overflow-x: auto;
+        color: #e4e4e7;
+      }
+      .code-bad { border-color: rgba(244, 63, 94, 0.35); }
+      .code-good { border-color: var(--emerald-border); }
+
+      /* Filter Pills */
+      .filter-bar { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 14px; }
+      .filter-btn {
+        padding: 6px 12px; border-radius: 999px;
+        font-family: var(--font-mono); font-size: 11px;
+        background: var(--bg-1); border: 1px solid var(--border); color: var(--text-1);
+      }
+      .filter-btn.active {
+        background: var(--emerald-soft); border-color: var(--emerald-border); color: var(--emerald);
+      }
+
+      /* Interactive Tag Tree */
+      .tree-layout { display: grid; grid-template-columns: 1fr 1.15fr; gap: 14px; margin-bottom: 16px; }
+      .tree-list { display: flex; flex-direction: column; gap: 6px; }
+      .tree-node {
+        width: 100%; text-align: left;
+        padding: 9px 12px; border-radius: var(--radius-sm);
+        background: var(--bg-2); border: 1px solid var(--border);
+        font-family: var(--font-mono); font-size: 12px;
+        display: flex; justify-content: space-between; align-items: center; gap: 8px;
+        transition: all 0.14s;
+      }
+      .tree-node.indent { margin-left: 20px; width: calc(100% - 20px); }
+      .tree-node:hover { border-color: var(--border-strong); background: var(--bg-3); }
+      .tree-node.active { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+      .inspector-box {
+        background: var(--bg-1); border: 1px solid var(--emerald-border);
+        border-radius: var(--radius); padding: 20px; display: flex; flex-direction: column; gap: 12px;
+      }
+      .sr-bubble {
+        background: var(--bg-0); border: 1px solid var(--border);
+        border-left: 3px solid var(--sky);
+        border-radius: var(--radius-sm); padding: 10px 12px;
+        font-family: var(--font-mono); font-size: 12px; color: var(--sky);
+      }
+
+      /* Workflow Steps */
+      .steps-row { display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px; margin-bottom: 16px; }
+      .step-num {
+        font-family: var(--font-mono); font-size: 11px; font-weight: 700;
+        color: var(--emerald); margin-bottom: 4px;
+      }
+
+      /* Tables */
+      .table-wrap { overflow-x: auto; }
+      table { width: 100%; border-collapse: collapse; font-size: 12.5px; }
+      th, td { padding: 10px 12px; border-bottom: 1px solid var(--border); text-align: left; vertical-align: top; }
+      th {
+        font-family: var(--font-mono); font-size: 10px; letter-spacing: 0.06em;
+        text-transform: uppercase; color: var(--text-2); background: var(--bg-2);
+      }
+
+      /* Accordions (Q&A) */
+      .faq-list { display: flex; flex-direction: column; gap: 8px; }
+      .faq-item {
+        background: var(--bg-1); border: 1px solid var(--border);
+        border-radius: var(--radius-sm); overflow: hidden;
+      }
+      .faq-q {
+        width: 100%; padding: 12px 15px;
+        display: flex; justify-content: space-between; align-items: center; gap: 12px;
+        text-align: left; font-weight: 600; font-size: 13px; color: var(--text-0);
+      }
+      .faq-q:hover { background: var(--bg-2); }
+      .faq-a {
+        padding: 0 15px 14px; font-size: 12.5px; color: var(--text-1);
+        border-top: 1px solid var(--border); padding-top: 10px;
+      }
+      .faq-icon { font-family: var(--font-mono); color: var(--emerald); font-size: 14px; }
+
+      /* Quiz */
+      .quiz-card {
+        background: var(--bg-1); border: 1px solid var(--border);
+        border-radius: var(--radius); padding: 18px 20px;
+      }
+      .quiz-item {
+        padding: 12px 0; border-bottom: 1px solid var(--border);
+      }
+      .quiz-item:last-child { border-bottom: none; }
+      .quiz-opts { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+      .q-opt {
+        padding: 7px 12px; border-radius: var(--radius-sm);
+        background: var(--bg-2); border: 1px solid var(--border);
+        font-size: 12px; color: var(--text-1); text-align: left;
+      }
+      .q-opt:hover { border-color: var(--border-strong); color: var(--text-0); }
+      .q-opt.correct { background: var(--emerald-soft); border-color: var(--emerald); color: var(--emerald); font-weight: 700; }
+      .q-opt.wrong { background: var(--rose-soft); border-color: var(--rose); color: var(--rose); }
+      .q-exp { font-size: 12px; color: var(--text-1); margin-top: 8px; padding-left: 10px; border-left: 2px solid var(--sky); }
+
+      [hidden] { display: none !important; }
+
+      @media (max-width: 920px) {
+        .grid-4 { grid-template-columns: repeat(2, 1fr); }
+        .grid-3, .steps-row, .tree-layout, .grid-2 { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 600px) {
+        .grid-4, .pass-grid { grid-template-columns: 1fr; }
+        main { padding: 18px 14px 48px; }
+      }
+    </style>
+  </head>
+  <body>
+    <a href="#main-content" class="skip-link">Skip to handbook content</a>
+
+    <header class="topbar">
+      <div class="topbar-inner">
+        <div class="brand">
+          <span class="brand-badge">A11Y</span>
+          <div>
+            <div class="brand-name">Accessibility &amp; Remediation Handbook</div>
+            <div class="brand-sub">WCAG 2.2 • Section 508 • AODA • EAA • PDF/UA • EPUB 3</div>
+          </div>
+        </div>
+        <nav class="tabs" role="tablist" aria-label="Handbook sections">
+          <button type="button" class="tab-btn active" role="tab" aria-selected="true" data-tab="p-wcag">1. WCAG &amp; Contrast</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-laws">2. Global Laws</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-pdf">3. PDF/UA &amp; Tag Tree</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-epub">4. EPUB 3, Tools &amp; NVDA</button>
+          <button type="button" class="tab-btn" role="tab" aria-selected="false" data-tab="p-qa">5. 15 Q&amp;As &amp; Quiz</button>
+        </nav>
+      </div>
+    </header>
+
+    <main id="main-content">
+
+      <!-- ================= TAB 1: WCAG & LIVE CONTRAST ================= -->
+      <section class="panel" id="p-wcag" role="tabpanel">
+        <div class="hero-strip">
+          <p class="eyebrow">Numeronym: a + 11 letters + y = Accessibility</p>
+          <h1>WCAG 2.1 / 2.2 Level AA &amp; POUR</h1>
+          <p class="lead">Every major global law points back to <strong>WCAG Level AA</strong>. Master the 4 POUR principles, contrast ratios, and the First Rule of ARIA—they cover Web, PDF, and EPUB 3.</p>
+        </div>
+
+        <div class="grid-4">
+          <article class="card">
+            <div class="pour-letter pour-p">P</div>
+            <h3>Perceivable</h3>
+            <p style="font-size:12px;color:var(--text-2);margin-bottom:8px;">Users can see or hear content.</p>
+            <ul>
+              <li>Meaningful <code>alt</code> text (<code>alt=""</code> if decorative).</li>
+              <li>Captions &amp; transcripts for media.</li>
+              <li>Contrast <strong>4.5:1</strong> normal, <strong>3:1</strong> large.</li>
+              <li>Never rely on color <em>alone</em>!</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="pour-letter pour-o">O</div>
+            <h3>Operable</h3>
+            <p style="font-size:12px;color:var(--text-2);margin-bottom:8px;">100% usable <strong>without a mouse</strong>.</p>
+            <ul>
+              <li>Full <code>Tab</code>, <code>Enter</code>, <code>Space</code>, <code>Esc</code> support.</li>
+              <li>Visible focus ring (<code>:focus-visible</code>).</li>
+              <li>Skip link to <code>&lt;main&gt;</code>.</li>
+              <li>Zero keyboard traps inside modals.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="pour-letter pour-u">U</div>
+            <h3>Understandable</h3>
+            <p style="font-size:12px;color:var(--text-2);margin-bottom:8px;">Clear, readable &amp; predictable.</p>
+            <ul>
+              <li><code>&lt;html lang="en"&gt;</code> sets screen-reader accent.</li>
+              <li>Every input linked with <code>&lt;label for&gt;</code>.</li>
+              <li>Clear error text + how to fix it.</li>
+              <li>Consistent navigation order.</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="pour-letter pour-r">R</div>
+            <h3>Robust</h3>
+            <p style="font-size:12px;color:var(--text-2);margin-bottom:8px;">Clean code assistive tech parses.</p>
+            <ul>
+              <li>Valid HTML5 &amp; unique <code>id</code>s.</li>
+              <li>Properly nested tags &amp; headings.</li>
+              <li>Works cleanly in NVDA, JAWS, VoiceOver.</li>
+              <li>Correct ARIA states (<code>aria-expanded</code>).</li>
+            </ul>
+          </article>
+        </div>
+
+        <!-- Live Interactive Contrast Ratio Calculator -->
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head">
+            <h2>Live WCAG 2.2 Color Contrast Checker</h2>
+            <span class="pill emerald">Interactive Tool</span>
+          </div>
+          <div class="contrast-controls">
+            <label class="color-picker-box">
+              <span class="mono" style="font-size:11px;color:var(--text-2);">Text</span>
+              <input type="color" id="fgPicker" value="#f4f4f6" aria-label="Text color picker" />
+              <input type="text" class="color-hex" id="fgHex" value="#f4f4f6" maxlength="7" aria-label="Text hex color" />
+            </label>
+            <label class="color-picker-box">
+              <span class="mono" style="font-size:11px;color:var(--text-2);">Bg</span>
+              <input type="color" id="bgPicker" value="#111114" aria-label="Background color picker" />
+              <input type="text" class="color-hex" id="bgHex" value="#111114" maxlength="7" aria-label="Background hex color" />
+            </label>
+            <button type="button" class="pill" data-preset="#ffffff,#000080">White / Navy</button>
+            <button type="button" class="pill" data-preset="#999999,#ffffff">Fail Example</button>
+            <button type="button" class="pill" data-preset="#10b981,#09090b">Emerald / Dark</button>
+            <div style="margin-left:auto;text-align:right;">
+              <div class="contrast-ratio-big" id="contrastRatio">17.16:1</div>
+            </div>
+          </div>
+
+          <div class="contrast-preview" id="contrastPreview" style="color:#f4f4f6;background:#111114;">
+            <div style="font-size:20px;font-weight:700;">Large Text Sample (20px Bold — needs 3:1 AA)</div>
+            <div style="font-size:14px;margin-top:4px;">Normal body text sample (14px — needs 4.5:1 for WCAG Level AA, 7:1 for AAA).</div>
+          </div>
+
+          <div class="pass-grid">
+            <div class="pass-box"><div class="lbl">AA Normal (&ge; 4.5:1)</div><div class="res" id="resAaNormal">PASS</div></div>
+            <div class="pass-box"><div class="lbl">AA Large (&ge; 3.0:1)</div><div class="res" id="resAaLarge">PASS</div></div>
+            <div class="pass-box"><div class="lbl">AAA Normal (&ge; 7.0:1)</div><div class="res" id="resAaaNormal">PASS</div></div>
+          </div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card">
+            <div class="card-head"><h3>Levels A / AA / AAA</h3><span class="pill sky">Target: AA</span></div>
+            <ul>
+              <li><strong>Level A:</strong> Bare minimum basics.</li>
+              <li><strong>Level AA:</strong> Global legal benchmark (Section 508, ADA, AODA, EAA).</li>
+              <li><strong>Level AAA:</strong> Strictest tier (often medical/govt niches).</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>New in WCAG 2.2 (vs 2.1)</h3><span class="pill amber">Interview Flex</span></div>
+            <ul>
+              <li><strong>Target Size (2.5.8 AA):</strong> Interactive targets &ge; <strong>24 × 24 CSS px</strong>.</li>
+              <li><strong>Focus Not Obscured (2.4.11 AA):</strong> Sticky bars must not completely cover focused elements.</li>
+              <li><strong>Dragging Movements (2.5.7 AA):</strong> Provide click alternatives to drag-and-drop.</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="card-head"><h3>First Rule of ARIA</h3><span class="pill violet">Golden Rule</span></div>
+            <div class="code-box code-bad" style="margin-bottom:8px;">&lt;!-- BAD: breaks Tab, Enter &amp; Space! --&gt;<br/>&lt;div role="button" onclick="save()"&gt;Save&lt;/div&gt;</div>
+            <div class="code-box code-good">&lt;!-- GOOD: free keyboard &amp; screen reader! --&gt;<br/>&lt;button type="button"&gt;Save&lt;/button&gt;</div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 2: GLOBAL LAWS ================= -->
+      <section class="panel" id="p-laws" role="tabpanel" hidden>
+        <div class="hero-strip">
+          <p class="eyebrow">Regulatory Landscape</p>
+          <h1>Global Accessibility Laws &amp; Standards</h1>
+          <p class="lead">Filter by region or standard type. Memorize the difference between <strong>laws</strong> (Section 508, ADA, AODA, EAA) and <strong>technical standards</strong> (WCAG, PDF/UA).</p>
+        </div>
+
+        <div class="filter-bar" id="lawFilters" role="group" aria-label="Filter laws by region">
+          <button type="button" class="filter-btn active" data-reg="all">All</button>
+          <button type="button" class="filter-btn" data-reg="usa">USA</button>
+          <button type="button" class="filter-btn" data-reg="canada">Canada</button>
+          <button type="button" class="filter-btn" data-reg="eu">Europe</button>
+          <button type="button" class="filter-btn" data-reg="std">Technical Standard</button>
+        </div>
+
+        <div class="grid-2" id="lawsGrid"></div>
+
+        <div class="card">
+          <div class="card-head"><h2>VPAT vs ACR — Quick Distinction</h2><span class="pill emerald">Section 508 Favorite</span></div>
+          <div class="grid-2" style="margin-bottom:0;">
+            <div>
+              <h3>VPAT (Blank Template)</h3>
+              <p style="font-size:12.5px;color:var(--text-1);"><strong>Voluntary Product Accessibility Template</strong> — the blank standardized form created to document how a product/document meets Section 508, WCAG, and EN 301 549.</p>
+            </div>
+            <div>
+              <h3>ACR (Completed Report)</h3>
+              <p style="font-size:12.5px;color:var(--text-1);"><strong>Accessibility Conformance Report</strong> — the <em>completed, filled-in</em> VPAT that vendors hand to government/university buyers proving compliance.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 3: PDF/UA & TAG TREE ================= -->
+      <section class="panel" id="p-pdf" role="tabpanel" hidden>
+        <div class="hero-strip">
+          <p class="eyebrow">Document Remediation Core Workflow</p>
+          <h1>PDF/UA Tag Tree &amp; Remediation Pipeline</h1>
+          <p class="lead">Click any node in the simulated PDF Tag Tree below to see <strong>what NVDA speaks aloud</strong> and <strong>how specialists fix it</strong> in Adobe Acrobat Pro / InDesign / PAC.</p>
+        </div>
+
+        <div class="tree-layout">
+          <div class="card">
+            <div class="card-head"><h2>Interactive PDF Tag Tree</h2><span class="pill sky">Click any tag</span></div>
+            <div class="tree-list" id="tagTreeList" role="listbox" aria-label="PDF tag tree nodes"></div>
+          </div>
+          <div class="inspector-box" id="tagInspector">
+            <div class="card-head" style="margin-bottom:0;">
+              <h2 id="inspTitle" class="mono">&lt;Document&gt;</h2>
+              <span class="pill emerald" id="inspBadge">Root</span>
+            </div>
+            <p style="font-size:13px;color:var(--text-1);" id="inspDesc"></p>
+            <div>
+              <div class="mono" style="font-size:10px;color:var(--text-2);margin-bottom:5px;text-transform:uppercase;">What NVDA / JAWS Reads Aloud:</div>
+              <div class="sr-bubble" id="inspSr"></div>
+            </div>
+            <div>
+              <div class="mono" style="font-size:10px;color:var(--text-2);margin-bottom:5px;text-transform:uppercase;">Common Failure &amp; Remediation Fix:</div>
+              <p style="font-size:12.5px;color:var(--text-0);" id="inspFix"></p>
+            </div>
+          </div>
+        </div>
+
+        <h2 style="font-size:15px;margin:20px 0 10px;">The 6-Step Enterprise PDF Remediation Workflow</h2>
+        <div class="steps-row">
+          <div class="card"><div class="step-num">STEP 01</div><h3>Intake &amp; OCR Check</h3><p style="font-size:12.5px;color:var(--text-1);">Check source (InDesign, Word, LaTeX, scan). If scanned photo, run <strong>OCR</strong> first so selectable real text exists.</p></div>
+          <div class="card"><div class="step-num">STEP 02</div><h3>Structure &amp; Tag Tree</h3><p style="font-size:12.5px;color:var(--text-1);">Apply clean <code>&lt;H1&gt;–&lt;H6&gt;</code>, <code>&lt;P&gt;</code>, <code>&lt;L&gt;/&lt;LI&gt;</code>, <code>&lt;Table&gt;</code> (<code>&lt;TH&gt;</code> scope!), and mark running headers/footers as <strong>Artifact</strong>.</p></div>
+          <div class="card"><div class="step-num">STEP 03</div><h3>Logical Reading Order</h3><p style="font-size:12.5px;color:var(--text-1);">Reorder multi-column layouts, sidebars &amp; callout boxes so Column 1 finishes cleanly before Column 2 begins.</p></div>
+          <div class="card"><div class="step-num">STEP 04</div><h3>Alt Text &amp; STEM/Math</h3><p style="font-size:12.5px;color:var(--text-1);">Short concise alt for images, summary + long description for charts/graphs, <strong>MathML</strong> for scientific equations.</p></div>
+          <div class="card"><div class="step-num">STEP 05</div><h3>Metadata &amp; Bookmarks</h3><p style="font-size:12.5px;color:var(--text-1);">Set <strong>Title</strong> + enable <em>Display Doc Title</em>, set <strong>Language</strong> (<code>en-US</code>), check security allows reading, add Bookmarks.</p></div>
+          <div class="card"><div class="step-num">STEP 06</div><h3>Dual-Pass QA &amp; Report</h3><p style="font-size:12.5px;color:var(--text-1);">Run <strong>Acrobat Checker + PAC</strong> (automated PDF/UA) AND manual <strong>NVDA/JAWS</strong> screen-reader walkthrough + compliance report.</p></div>
+        </div>
+
+        <div class="grid-3">
+          <div class="card"><h3>MS Word Rules</h3><ul><li>Use built-in <em>Heading 1/2/3</em> styles (never bold fake headings!).</li><li>Use native List &amp; Table Header Row tools.</li><li>Export via Acrobat PDFMaker with <em>Create Bookmarks</em> &amp; tags enabled.</li></ul></div>
+          <div class="card"><h3>PowerPoint Rules</h3><ul><li>Use built-in slide layouts &amp; unique slide titles.</li><li>Fix <strong>Selection Pane</strong> reading order (bottom-to-top!).</li><li>Add Alt Text on shapes/charts; avoid text trapped in screenshots.</li></ul></div>
+          <div class="card"><h3>Adobe InDesign Rules</h3><ul><li>Map Paragraph Styles → PDF Export Tags (<code>H1</code>, <code>P</code>).</li><li>Order frames using the <strong>Articles</strong> panel for reading order.</li><li>Add Object Export Options Alt Text &amp; Artifact decorative borders.</li></ul></div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 4: EPUB 3, TOOLS & NVDA ================= -->
+      <section class="panel" id="p-epub" role="tabpanel" hidden>
+        <div class="hero-strip">
+          <p class="eyebrow">Digital Publishing Stack</p>
+          <h1>Accessible EPUB 3, Testing Tools &amp; NVDA</h1>
+          <p class="lead">An <strong>EPUB 3</strong> e-book is simply a zipped folder of <strong>XHTML5 + CSS3 + XML metadata (OPF)</strong>—meaning your HTML5 &amp; ARIA skills transfer directly!</p>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head"><h2>EPUB 3 Anatomy &amp; Key Accessibility Checks</h2><span class="pill violet">Ace by DAISY</span></div>
+          <div class="grid-4" style="margin-bottom:0;">
+            <div class="pass-box" style="text-align:left;"><div class="lbl">CONTENT FILES</div><div class="res" style="color:var(--emerald);">XHTML5 Chapters</div><p style="font-size:11.5px;color:var(--text-1);margin-top:4px;">Strict closed tags, entities (<code>&amp;lt;</code>, <code>&amp;amp;</code>), <code>&lt;h1&gt;–&lt;h6&gt;</code>, <code>&lt;figure&gt;</code>, <code>alt</code>, <code>th scope</code>.</p></div>
+            <div class="pass-box" style="text-align:left;"><div class="lbl">NAVIGATION</div><div class="res" style="color:var(--sky);">nav.xhtml (TOC)</div><p style="font-size:11.5px;color:var(--text-1);margin-top:4px;"><code>&lt;nav epub:type="toc" role="doc-toc"&gt;</code> + page-list matching print book pages.</p></div>
+            <div class="pass-box" style="text-align:left;"><div class="lbl">METADATA</div><div class="res" style="color:var(--amber);">content.opf (XML)</div><p style="font-size:11.5px;color:var(--text-1);margin-top:4px;">Declares <code>dc:language</code>, <code>schema:accessMode</code>, <code>accessibilitySummary</code> &amp; hazards.</p></div>
+            <div class="pass-box" style="text-align:left;"><div class="lbl">STYLING</div><div class="res" style="color:var(--violet);">CSS3 Reflowable</div><p style="font-size:11.5px;color:var(--text-1);margin-top:4px;">Relative units (<code>em</code>/<code>rem</code>) so readers zoom text 200% without clipping or overflow.</p></div>
+          </div>
+        </div>
+
+        <div class="card" style="margin-bottom:16px;">
+          <div class="card-head"><h2>Accessibility QA Toolbelt Matrix</h2><span class="pill emerald">Industry Tools</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Tool</th><th>Used For</th><th>Cost</th><th>Best At</th></tr></thead>
+              <tbody>
+                <tr><td><strong>NVDA</strong></td><td>Windows Screen Reader</td><td><span class="pill emerald">FREE</span></td><td>Real manual QA testing in Chrome/Firefox &amp; PDFs (<a href="https://www.nvaccess.org/download/" target="_blank" rel="noopener">nvaccess.org</a>)</td></tr>
+                <tr><td><strong>JAWS</strong></td><td>Windows Screen Reader</td><td><span class="pill amber">PAID</span></td><td>Enterprise / corporate blind user standard</td></tr>
+                <tr><td><strong>VoiceOver</strong></td><td>macOS / iOS Screen Reader</td><td><span class="pill emerald">BUILT-IN</span></td><td>Safari / iPhone / iPad mobile testing</td></tr>
+                <tr><td><strong>PAC (PDF Accessibility Checker)</strong></td><td>PDF / PDF-UA Validation</td><td><span class="pill emerald">FREE</span></td><td>Strict automated ISO 14289-1 (PDF/UA) syntax &amp; visual tag preview</td></tr>
+                <tr><td><strong>Adobe Acrobat Pro Checker</strong></td><td>PDF Remediation &amp; Audit</td><td><span class="pill amber">PAID</span></td><td>Editing Tag Tree, Reading Order, Artifacts, Alt Text &amp; Metadata</td></tr>
+                <tr><td><strong>WAVE / axe DevTools / Lighthouse</strong></td><td>Web HTML5 / ARIA Audits</td><td><span class="pill emerald">FREE</span></td><td>Fast automated checks for contrast, labels, headings &amp; ARIA bugs</td></tr>
+                <tr><td><strong>Ace by DAISY</strong></td><td>EPUB 3 Validation</td><td><span class="pill emerald">FREE</span></td><td>Checking EPUB accessibility metadata, headings, images &amp; HTML rules</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-head"><h2>NVDA Essential Keyboard Shortcuts (Windows)</h2><span class="pill sky">5-Min Hands-On</span></div>
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Shortcut</th><th>Action</th><th>What To Test</th></tr></thead>
+              <tbody>
+                <tr><td><code class="mono">Insert + Q</code> (or <code class="mono">CapsLock + Q</code>)</td><td>Quit NVDA</td><td>Know how to exit before starting!</td></tr>
+                <tr><td><code class="mono">Ctrl</code></td><td>Stop speaking immediately</td><td>Instant mute while debugging</td></tr>
+                <tr><td><code class="mono">H</code> / <code class="mono">Shift + H</code></td><td>Next / Previous Heading</td><td>Verify clean <code>H1 → H2 → H3</code> outline</td></tr>
+                <tr><td><code class="mono">1</code> – <code class="mono">6</code></td><td>Jump to specific heading level</td><td>Catch skipped heading levels</td></tr>
+                <tr><td><code class="mono">D</code></td><td>Next Landmark Region</td><td>Verify <code>&lt;header&gt;</code>, <code>&lt;nav&gt;</code>, <code>&lt;main&gt;</code>, <code>&lt;footer&gt;</code></td></tr>
+                <tr><td><code class="mono">K</code> / <code class="mono">B</code> / <code class="mono">F</code> / <code class="mono">T</code></td><td>Jump Links / Buttons / Forms / Tables</td><td>Catch vague "Click here" links &amp; unlabelled inputs</td></tr>
+                <tr><td><code class="mono">Tab</code> / <code class="mono">Shift + Tab</code></td><td>Move between interactive controls</td><td>Check visible focus &amp; modal Escape close</td></tr>
+                <tr><td><code class="mono">Insert + Down Arrow</code></td><td>Read continuously from cursor</td><td>Verify logical Reading Order top-to-bottom</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- ================= TAB 5: 15 INTERVIEW Q&As + LIVE QUIZ ================= -->
+      <section class="panel" id="p-qa" role="tabpanel" hidden>
+        <div class="hero-strip">
+          <p class="eyebrow">Spoken Readiness &amp; Self-Check</p>
+          <h1>Top 15 Accessibility Q&amp;As + Quick Quiz</h1>
+          <p class="lead">Click any question to open a crisp 20–30 second spoken answer—no boring text wall! Then test yourself on the 8-question graded quiz below.</p>
+        </div>
+
+        <div class="faq-list" id="faqList" style="margin-bottom:22px;"></div>
+
+        <div class="quiz-card">
+          <div class="card-head">
+            <h2>8-Question Instant Self-Test</h2>
+            <span class="pill emerald" id="quizScore">Score: 0 / 8</span>
+          </div>
+          <div id="quizBody"></div>
+          <div style="margin-top:14px;">
+            <button type="button" class="pill sky" id="resetQuizBtn" style="padding:7px 14px;font-size:11.5px;">Reset Quiz</button>
+          </div>
+        </div>
+      </section>
+
+    </main>
+
+    <script>
+      /* ---------- TABS ---------- */
+      const tabBtns = document.querySelectorAll(".tab-btn");
+      const panels = document.querySelectorAll(".panel");
+      tabBtns.forEach((btn) => {
+        btn.addEventListener("click", () => {
+          tabBtns.forEach((b) => {
+            const on = b === btn;
+            b.classList.toggle("active", on);
+            b.setAttribute("aria-selected", String(on));
+          });
+          panels.forEach((p) => { p.hidden = p.id !== btn.dataset.tab; });
+        });
+      });
+
+      /* ---------- LIVE WCAG CONTRAST CHECKER ---------- */
+      function hexToRgb(hex) {
+        const clean = hex.replace("#", "").trim();
+        if (!/^[0-9a-fA-F]{6}$/.test(clean)) return null;
+        return [
+          parseInt(clean.slice(0, 2), 16),
+          parseInt(clean.slice(2, 4), 16),
+          parseInt(clean.slice(4, 6), 16),
+        ];
+      }
+      function luminance([r, g, b]) {
+        const toLin = (c) => {
+          const cs = c / 255;
+          return cs <= 0.04045 ? cs / 12.92 : Math.pow((cs + 0.055) / 1.055, 2.4);
+        };
+        return 0.2126 * toLin(r) + 0.7152 * toLin(g) + 0.0722 * toLin(b);
+      }
+      function updateContrast() {
+        const fg = document.getElementById("fgHex").value;
+        const bg = document.getElementById("bgHex").value;
+        const c1 = hexToRgb(fg);
+        const c2 = hexToRgb(bg);
+        if (!c1 || !c2) return;
+        const l1 = luminance(c1);
+        const l2 = luminance(c2);
+        const ratio = (Math.max(l1, l2) + 0.05) / (Math.min(l1, l2) + 0.05);
+        document.getElementById("contrastRatio").textContent = ratio.toFixed(2) + ":1";
+        document.getElementById("contrastPreview").style.color = fg;
+        document.getElementById("contrastPreview").style.background = bg;
+        const setRes = (id, pass) => {
+          const el = document.getElementById(id);
+          el.textContent = pass ? "PASS" : "FAIL";
+          el.style.color = pass ? "var(--emerald)" : "var(--rose)";
+        };
+        setRes("resAaNormal", ratio >= 4.5);
+        setRes("resAaLarge", ratio >= 3.0);
+        setRes("resAaaNormal", ratio >= 7.0);
+      }
+      function bindColorPair(pickerId, hexId) {
+        const p = document.getElementById(pickerId);
+        const h = document.getElementById(hexId);
+        p.addEventListener("input", () => { h.value = p.value; updateContrast(); });
+        h.addEventListener("input", () => {
+          if (/^#[0-9a-fA-F]{6}$/.test(h.value.trim())) { p.value = h.value.trim(); updateContrast(); }
+        });
+      }
+      bindColorPair("fgPicker", "fgHex");
+      bindColorPair("bgPicker", "bgHex");
+      document.querySelectorAll("[data-preset]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const [fg, bg] = btn.dataset.preset.split(",");
+          document.getElementById("fgPicker").value = fg;
+          document.getElementById("fgHex").value = fg;
+          document.getElementById("bgPicker").value = bg;
+          document.getElementById("bgHex").value = bg;
+          updateContrast();
+        });
+      });
+      updateContrast();
+
+      /* ---------- GLOBAL LAWS ---------- */
+      const LAWS = [
+        { name: "Section 508", reg: "usa", badge: "USA • LAW", color: "sky", desc: "US Federal law requiring government agencies, contractors, and federally funded digital content to be accessible. References WCAG 2.0/2.1 AA; uses VPAT/ACR reporting." },
+        { name: "ADA (Title II & III)", reg: "usa", badge: "USA • LAW", color: "sky", desc: "Americans with Disabilities Act. Title II covers state/local government & public universities; Title III covers businesses, retail & commercial websites." },
+        { name: "AODA", reg: "canada", badge: "CANADA • LAW", color: "amber", desc: "Accessibility for Ontarians with Disabilities Act. Mandates accessible websites, PDFs, and public documents in Ontario aligned to WCAG 2.0/2.1 AA." },
+        { name: "EAA (European Accessibility Act)", reg: "eu", badge: "EU • JUNE 2025", color: "emerald", desc: "Enforced across the EU starting June 2025. Requires e-books (EPUB 3), e-commerce, banking, apps & websites sold in Europe to meet accessibility standards—huge demand driver!" },
+        { name: "PDF/UA (ISO 14289-1)", reg: "std", badge: "ISO STANDARD", color: "violet", desc: "NOT a law—a technical ISO standard defining how a PDF must be tagged internally (Tag Tree, Reading Order, Alt Text, Language, Title, Bookmarks) for assistive tech." },
+        { name: "WCAG 2.1 / 2.2 (W3C / W3Cx)", reg: "std", badge: "GLOBAL STANDARD", color: "violet", desc: "Web Content Accessibility Guidelines maintained by W3C. Defines A, AA, AAA rules under POUR. W3Cx is W3C’s official training/credential track." },
+      ];
+      function renderLaws(filter = "all") {
+        const g = document.getElementById("lawsGrid");
+        g.innerHTML = "";
+        LAWS.filter((l) => filter === "all" || l.reg === filter).forEach((l) => {
+          const card = document.createElement("article");
+          card.className = "card";
+          card.innerHTML = `<div class="card-head"><h3>${l.name}</h3><span class="pill ${l.color}">${l.badge}</span></div><p style="font-size:12.5px;color:var(--text-1);">${l.desc}</p>`;
+          g.appendChild(card);
+        });
+      }
+      document.querySelectorAll("#lawFilters .filter-btn").forEach((b) => {
+        b.addEventListener("click", () => {
+          document.querySelectorAll("#lawFilters .filter-btn").forEach((x) => x.classList.remove("active"));
+          b.classList.add("active");
+          renderLaws(b.dataset.reg);
+        });
+      });
+      renderLaws();
+
+      /* ---------- INTERACTIVE PDF/UA TAG TREE ---------- */
+      const TREE_NODES = [
+        { tag: "<Document>", badge: "Root", indent: false, desc: "The root wrapper of the entire tagged PDF. Requires Document Language (en-US) and Display Document Title enabled.", sr: '"Annual Accessibility Report 2026 — document"', fix: "If Title isn't set to display, Acrobat reads ugly filenames like 'Report_FINAL_v4.pdf' instead of the real title." },
+        { tag: "<H1> Chapter Title", badge: "Heading", indent: true, desc: "Top-level document heading. Every PDF should follow clean H1 → H2 → H3 nesting without skipping levels.", sr: '"Heading level 1, Introduction to Web Accessibility"', fix: "Fix fake bold paragraphs tagged as <P> by re-tagging them to proper <H1>–<H6> so blind users can jump sections using the H key." },
+        { tag: "<P> Body Paragraph", badge: "Text", indent: true, desc: "Standard running prose text inside a section.", sr: '"Accessible digital content benefits every reader across devices."', fix: "Merge broken line-by-line splits so sentences read smoothly without awkward pauses, and check Reading Order across columns." },
+        { tag: "<L> / <LI> / <Lbl> / <LBody>", badge: "List", indent: true, desc: "Semantic list structure: <L> wraps items, <LI> is each row, <Lbl> holds the bullet/number, <LBody> holds the text.", sr: '"List with 3 items. Bullet, Semantic HTML5. Bullet, ARIA..."', fix: "Common Word/InDesign export bug: bullets trapped inside plain <P> tags. Rebuild as <L>/<LI>/<LBody> so users know list length." },
+        { tag: "<Table> / <TR> / <TH> / <TD>", badge: "Data Table", indent: true, desc: "Data tables MUST distinguish header cells (<TH>) with explicit Scope (Column or Row) from data cells (<TD>).", sr: '"Table with 3 columns and 4 rows. Column 2, Format. Row 2, HTML5..."', fix: "Missing <TH> or Scope causes screen readers to read disconnected cell values with zero column context. Add Scope=Col/Row in Acrobat Table Editor." },
+        { tag: "<Figure> (Chart / Photo)", badge: "Alt Text", indent: true, desc: "Any informative image, logo, chart, or scientific diagram MUST carry concise, meaningful Alternate Text.", sr: '"Graphic: Bar chart showing 40% drop in conversion defects after semantic tagging."', fix: "Empty Alt Text triggers PAC/Acrobat error! Purely decorative icons belong as Artifacts, NOT empty <Figure> tags. Complex STEM charts need long descriptions." },
+        { tag: "Artifact (Page Header / Footer)", badge: "Skipped!", indent: true, desc: "Repeating headers, footers, page numbers, and decorative divider lines/borders.", sr: "(Silently skipped! Zero interruption between sentences!)", fix: "If NOT marked as Artifact, NVDA interrupts mid-paragraph reading 'Page 14, Confidential Draft' on every page break!" },
+      ];
+      const treeList = document.getElementById("tagTreeList");
+      function selectNode(idx) {
+        const n = TREE_NODES[idx];
+        document.querySelectorAll(".tree-node").forEach((el, i) => el.classList.toggle("active", i === idx));
+        document.getElementById("inspTitle").textContent = n.tag;
+        document.getElementById("inspBadge").textContent = n.badge;
+        document.getElementById("inspDesc").textContent = n.desc;
+        document.getElementById("inspSr").textContent = n.sr;
+        document.getElementById("inspFix").textContent = n.fix;
+      }
+      TREE_NODES.forEach((n, idx) => {
+        const b = document.createElement("button");
+        b.type = "button";
+        b.className = "tree-node" + (n.indent ? " indent" : "");
+        b.setAttribute("role", "option");
+        b.innerHTML = `<span>${n.tag}</span><span class="pill ${n.badge === "Skipped!" ? "amber" : "emerald"}">${n.badge}</span>`;
+        b.addEventListener("click", () => selectNode(idx));
+        treeList.appendChild(b);
+      });
+      selectNode(0);
+
+      /* ---------- TOP 15 INTERVIEW Q&As ---------- */
+      const FAQS = [
+        ["1. What are the 4 POUR principles of WCAG?", "Perceivable (users can see/hear content), Operable (usable by keyboard without a mouse), Understandable (clear labels, lang & error messages), and Robust (valid semantic code assistive tech like NVDA/JAWS can parse)."],
+        ["2. What is the difference between WCAG AA contrast for normal vs large text?", "Normal text requires at least 4.5:1 contrast. Large text (24px normal or ~18.67px bold) and essential UI icons/borders require at least 3:1. (AAA normal text requires 7:1.)"],
+        ["3. What is the First Rule of ARIA?", "Never use ARIA if a native HTML element already provides the needed semantics and behavior. For example, always use <button> instead of <div role='button'> because <button> gives keyboard Tab focus, Enter/Space firing, and screen-reader role for free."],
+        ["4. Difference between WCAG and PDF/UA?", "WCAG is the broad guideline for web & digital content (POUR). PDF/UA (ISO 14289-1) is the strict technical standard specifically for PDF internals—Tag Tree, Reading Order, Alt Text, Title, Language & Bookmarks."],
+        ["5. What is Section 508, and what are VPAT and ACR?", "Section 508 is the US federal law requiring government/funded digital content to be accessible (mapped to WCAG AA). VPAT is the blank compliance template; ACR (Accessibility Conformance Report) is the completed filled-in report."],
+        ["6. Why is the European Accessibility Act (EAA) such a big deal?", "Enforced starting June 2025, the EAA legally requires e-books (EPUB 3), e-commerce, apps, and websites sold in the EU to be accessible—driving huge demand for remediation, EPUB, and WCAG QA teams."],
+        ["7. What is an Artifact in PDF remediation?", "Non-essential decorative items or repeating page headers, footers, page numbers, and borders. Marking them as Artifacts hides them from the Tag Tree so screen readers skip them instead of interrupting mid-sentence."],
+        ["8. When should an image have alt=\"\" vs descriptive alt text?", "Informative images (photos, charts, icons conveying meaning) need concise descriptive alt text. Purely decorative images get alt=\"\" (empty string) on web or Artifact tagging in PDF so screen readers skip them cleanly."],
+        ["9. How do you make complex data tables accessible?", "Use <thead>/<tbody>, mark headers with <th scope='col'> or <th scope='row'>, add <caption> describing the table, avoid layout-only tables, and use ID/Headers associations for multi-level merged headers."],
+        ["10. Why is 'Display Document Title' critical in PDFs?", "Without enabling 'Display Document Title' in Acrobat's Initial View properties (plus setting a real Title), screen readers announce messy filenames like 'Final_Book_v3_PRINT.pdf' instead of the document's actual title."],
+        ["11. What is the difference between Tags Order and Reading Order in a PDF?", "Screen readers like NVDA and JAWS read primarily from the Tags Tree order. The Reading Order (Content) panel affects Acrobat's visual flow and Read Out Loud—both should ideally match logically."],
+        ["12. Why isn't automated checking (WAVE/PAC/Lighthouse) enough by itself?", "Automated tools catch only ~30–40% of issues (missing alt, low contrast, missing label). They cannot judge whether alt text actually makes sense, whether reading order flows logically, or if a modal traps keyboard focus—so manual NVDA/JAWS + keyboard testing is mandatory."],
+        ["13. What makes an EPUB 3 file accessible?", "EPUB 3 is zipped XHTML5 + CSS3 + XML (OPF). Accessibility relies on strict semantic HTML5, proper headings, nav.xhtml TOC with page-list, alt text, reflowable em/rem CSS, MathML for STEM equations, and accessibility metadata in content.opf—validated with Ace by DAISY."],
+        ["14. What are 2 new rules added in WCAG 2.2 AA?", "Target Size Minimum (interactive buttons/links >= 24×24 CSS px) and Focus Not Obscured (sticky headers/footers must not completely cover the focused element when tabbing)."],
+        ["15. How do you audit a webpage in 5 minutes?", "1) Set mouse aside & Tab through every link/button/modal checking focus ring + Escape close. 2) Check headings (H1→H2), alt text, form labels, <html lang>. 3) Run Lighthouse/WAVE/axe for contrast & ARIA flags. 4) Walk key flow in free NVDA screen reader."],
+      ];
+      const faqList = document.getElementById("faqList");
+      FAQS.forEach(([q, a]) => {
+        const item = document.createElement("div");
+        item.className = "faq-item";
+        item.innerHTML = `<button type="button" class="faq-q" aria-expanded="false"><span>${q}</span><span class="faq-icon">+</span></button><div class="faq-a" hidden>${a}</div>`;
+        const btn = item.querySelector(".faq-q");
+        const ans = item.querySelector(".faq-a");
+        const ico = item.querySelector(".faq-icon");
+        btn.addEventListener("click", () => {
+          const open = ans.hidden;
+          ans.hidden = !open;
+          btn.setAttribute("aria-expanded", String(open));
+          ico.textContent = open ? "−" : "+";
+        });
+        faqList.appendChild(item);
+      });
+
+      /* ---------- 8-QUESTION GRADED QUIZ ---------- */
+      const QUIZ = [
+        { q: "1. What does the 'O' in POUR stand for?", opts: ["Observable", "Operable", "Optional", "Ordered"], ans: 1, exp: "Operable means users can navigate and control everything via keyboard (Tab, Enter, Space, Escape) without a mouse." },
+        { q: "2. Minimum WCAG AA contrast for normal body text vs large text?", opts: ["3:1 and 2:1", "4.5:1 and 3:1", "7:1 and 4.5:1", "5:1 and 4:1"], ans: 1, exp: "Level AA requires 4.5:1 for normal text and 3:1 for large text (24px or ~18.67px bold)." },
+        { q: "3. Which one is a TECHNICAL ISO standard for PDFs (not a law)?", opts: ["Section 508", "AODA", "EAA", "PDF/UA (ISO 14289-1)"], ans: 3, exp: "Section 508, AODA, and EAA are laws. PDF/UA is the global technical standard for tagged accessible PDFs." },
+        { q: "4. Repeating page headers/footers & page numbers in a PDF should be marked as:", opts: ["<H6>", "<P>", "Artifact", "<Caption>"], ans: 2, exp: "Marking them as Artifacts tells screen readers to skip repeating page furniture cleanly." },
+        { q: "5. A completed, filled-in VPAT submitted to prove compliance is called an:", opts: ["ACR", "DTD", "OPF", "ARIA"], ans: 0, exp: "VPAT is the blank template; ACR (Accessibility Conformance Report) is the completed compliance document." },
+        { q: "6. Free automated checker specifically built for strict PDF/UA compliance?", opts: ["WAVE", "PAC (PDF Accessibility Checker)", "Prettier", "JSONLint"], ans: 1, exp: "PAC validates PDFs strictly against ISO 14289-1 (PDF/UA) rules and previews the logical tag structure." },
+        { q: "7. Which HTML element breaks the First Rule of ARIA when used instead of <button>?", opts: ["<button type='button'>", "<div role='button'>", "<a href='#'>", "<summary>"], ans: 1, exp: "<div role='button'> lacks native Tab focus, Enter & Space activation unless manually rebuilt in JS." },
+        { q: "8. Which free tool validates Accessible EPUB 3 packages?", opts: ["Ace by DAISY", "Photoshop", "Postman", "Tailwind CLI"], ans: 0, exp: "Ace by DAISY checks EPUB 3 XHTML markup, headings, alt text, and OPF accessibility metadata." },
+      ];
+      let quizResults = {};
+      function renderQuiz() {
+        const body = document.getElementById("quizBody");
+        body.innerHTML = "";
+        QUIZ.forEach((item, qi) => {
+          const div = document.createElement("div");
+          div.className = "quiz-item";
+          div.innerHTML = `<div style="font-weight:600;font-size:13px;">${item.q}</div><div class="quiz-opts"></div><div class="q-exp" hidden>${item.exp}</div>`;
+          const optsEl = div.querySelector(".quiz-opts");
+          const expEl = div.querySelector(".q-exp");
+          item.opts.forEach((label, oi) => {
+            const b = document.createElement("button");
+            b.type = "button";
+            b.className = "q-opt";
+            b.textContent = label;
+            b.addEventListener("click", () => {
+              if (quizResults[qi] !== undefined) return;
+              quizResults[qi] = oi === item.ans;
+              optsEl.querySelectorAll(".q-opt").forEach((x, xi) => {
+                if (xi === item.ans) x.classList.add("correct");
+                else if (xi === oi) x.classList.add("wrong");
+              });
+              expEl.hidden = false;
+              const score = Object.values(quizResults).filter(Boolean).length;
+              document.getElementById("quizScore").textContent = `Score: ${score} / 8`;
+            });
+            optsEl.appendChild(b);
+          });
+          body.appendChild(div);
+        });
+      }
+      document.getElementById("resetQuizBtn").addEventListener("click", () => {
+        quizResults = {};
+        document.getElementById("quizScore").textContent = "Score: 0 / 8";
+        renderQuiz();
+      });
+      renderQuiz();
+    </script>
+  </body>
+</html>

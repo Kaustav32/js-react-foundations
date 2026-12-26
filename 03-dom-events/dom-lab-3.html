@@ -1,0 +1,200 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>DOM Lab 3 — Live Search Filter &amp; Note Counter</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        padding: 32px 16px;
+        line-height: 1.5;
+      }
+      .card {
+        max-width: 600px;
+        margin: 0 auto;
+        background-color: white;
+        padding: 24px;
+        border: 1px solid lightgray;
+        border-radius: 8px;
+      }
+      h1 {
+        font-size: 20px;
+        color: navy;
+        margin-bottom: 16px;
+      }
+      h2 {
+        font-size: 16px;
+        color: navy;
+        margin: 20px 0 8px;
+      }
+      label {
+        display: block;
+        font-weight: bold;
+        margin-bottom: 6px;
+      }
+      input[type="text"],
+      textarea {
+        width: 100%;
+        padding: 10px;
+        border: 1px solid lightgray;
+        border-radius: 6px;
+        font-family: inherit;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .meta {
+        font-size: 13px;
+        color: dimgray;
+        margin-bottom: 10px;
+      }
+      .empty-msg {
+        padding: 12px;
+        background-color: mistyrose;
+        color: crimson;
+        border-radius: 6px;
+        font-size: 14px;
+        margin-bottom: 10px;
+      }
+      .tag-list {
+        list-style: none;
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-bottom: 16px;
+      }
+      .tag-item {
+        padding: 8px 12px;
+        background-color: whitesmoke;
+        border: 1px solid lightgray;
+        border-radius: 6px;
+        font-size: 14px;
+      }
+      progress {
+        width: 100%;
+        height: 14px;
+        margin-bottom: 6px;
+      }
+      .warning {
+        color: crimson;
+        font-weight: bold;
+      }
+      [hidden] {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <main class="card">
+      <h1>DocuSpec Glossary Filter &amp; Reviewer Note</h1>
+
+      <!-- PART A: LIVE SEARCH FILTER -->
+      <label for="filterInput">Search Guidelines:</label>
+      <input
+        type="text"
+        id="filterInput"
+        placeholder="Type e.g., aria, css, table..." />
+
+      <p id="matchCount" class="meta">Showing 6 of 6 items</p>
+      <p id="noResults" class="empty-msg" hidden>
+        No matching guidelines found.
+      </p>
+
+      <ul id="tagList" class="tag-list">
+        <li class="tag-item">Semantic HTML5</li>
+        <li class="tag-item">ARIA Landmarks</li>
+        <li class="tag-item">CSS Flexbox</li>
+        <li class="tag-item">CSS Grid Layout</li>
+        <li class="tag-item">Table Colspan</li>
+        <li class="tag-item">JSON Validation</li>
+      </ul>
+
+      <!-- PART B: LIVE CHARACTER COUNTER + PROGRESS BAR -->
+      <h2>QC Reviewer Note</h2>
+      <label for="noteInput">Quick Comment (max 100 chars):</label>
+      <textarea
+        id="noteInput"
+        rows="3"
+        maxlength="100"
+        placeholder="Start typing a quick review note..."></textarea>
+
+      <progress id="noteBar" value="0" max="100"></progress>
+      <p id="charInfo" class="meta">0 / 100 characters</p>
+    </main>
+
+    <script>
+      // WRITE YOUR JS HERE (NO AI autocomplete!):
+
+      // --- PART A: LIVE SEARCH FILTER ---
+      // 1. Grab #filterInput, #matchCount, #noResults, and all ".tag-item" elements
+      // 2. Listen for "input" event on #filterInput:
+      //    - Read trimmed lowercase search text: filterInput.value.trim().toLowerCase()
+      //    - Create a counter `let shown = 0;`
+      //    - Loop through each `.tag-item`:
+      //        - Check if `item.textContent.toLowerCase().includes(query)`
+      //        - If YES -> item.hidden = false; shown++;
+      //        - If NO  -> item.hidden = true;
+      //    - After the loop:
+      //        - Update #matchCount -> "Showing " + shown + " of " + items.length + " items"
+      //        - If shown === 0 -> noResults.hidden = false; else -> noResults.hidden = true;
+
+      // Part A: grab everything
+      let filterInput = document.getElementById("filterInput");
+      let matchCount = document.getElementById("matchCount");
+      let noResults = document.getElementById("noResults");
+      let tagList = document.getElementById("tagList");
+      let items = document.querySelectorAll(".tag-item"); // returns live NodeList → perfect!
+
+      filterInput.addEventListener("input", function () {
+        let query = filterInput.value.trim().toLowerCase();
+        let shown = 0;
+        items.forEach(function (item) {
+          if (item.textContent.toLowerCase().includes(query)) {
+            item.hidden = false;
+            shown++;
+          } else {
+            item.hidden = true;
+          }
+        });
+        matchCount.textContent =
+          "Showing " + shown + " of " + items.length + " items";
+
+        if (shown === 0) {
+          noResults.hidden = false;
+        } else {
+          noResults.hidden = true;
+        }
+      });
+
+      // --- PART B: LIVE TEXTAREA + PROGRESS BAR COUNTER ---
+      // 3. Grab #noteInput, #noteBar, #charInfo
+      // 4. Listen for "input" event on #noteInput:
+      //    - Get length: `let len = noteInput.value.length;`
+      //    - Set `noteBar.value = len;`
+      //    - Update `charInfo.textContent = len + " / 100 characters";`
+      //    - If `len >= 80` -> add `"warning"` class to #charInfo; else -> remove `"warning"`!
+
+      let noteInput = document.getElementById("noteInput");
+      let noteBar = document.getElementById("noteBar");
+      let charInfo = document.getElementById("charInfo");
+
+      noteInput.addEventListener("input", function () {
+        let len = noteInput.value.length;
+        noteBar.value = len;
+        charInfo.textContent = len + " / 100 characters";
+
+        if (len >= 80) {
+          charInfo.classList.add("warning");
+        } else {
+          charInfo.classList.remove("warning");
+        }
+      });
+    </script>
+  </body>
+</html>

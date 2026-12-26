@@ -1,0 +1,125 @@
+﻿<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Document</title>
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        display: flex;
+        flex-direction: column;
+        font-family: sans-serif;
+        background-color: whitesmoke;
+        line-height: 1.5;
+        min-height: 100vh;
+      }
+      .site-header {
+        background-color: navy;
+        color: white;
+        padding: 16px 24px;
+      }
+      h1 {
+        font-size: 20px;
+      }
+      h2 {
+        font-size: 18px;
+      }
+      .workspace {
+        display: flex;
+        flex-direction: row;
+        flex: 1;
+      }
+      .sidebar {
+        flex: 0 0 220px;
+        background-color: white;
+        border-right: 1px solid lightgray;
+        padding: 20px;
+      }
+      dt {
+        font-weight: bold;
+        color: navy;
+        margin-top: 12px;
+      }
+      dd {
+        color: dimgray;
+        font-size: 14px;
+        margin-left: 12px;
+      }
+      .content {
+        padding: 24px;
+        flex: 1;
+      }
+      .mainH2 {
+        margin-bottom: 16px;
+      }
+      .chip-wall {
+        display: flex;
+        flex-direction: row;
+        gap: 12px;
+        flex-wrap: wrap;
+      }
+      .chip {
+        flex: 1 1 160px;
+        background-color: white;
+        border: 1px solid lightgray;
+        padding: 14px;
+        border-radius: 6px;
+        text-align: center;
+        font-weight: bold;
+      }
+      .site-footer {
+        background-color: navy;
+        color: white;
+        padding: 16px 24px;
+        text-align: center;
+      }
+      address {
+        font-style: normal;
+      }
+      @media (max-width: 700px) {
+        .workspace {
+          flex-direction: column;
+        }
+        .sidebar {
+          flex: auto;
+          border-right: none;
+          border-bottom: 1px solid lightgray;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <header class="site-header">
+      <h1>DocuSpec Spec Portal</h1>
+    </header>
+    <div class="workspace">
+      <aside class="sidebar">
+        <h2>Quick Glossary</h2>
+        <dl class="glossary">
+          <dt>EPUB</dt>
+          <dd>Reflowable digital e-book standard.</dd>
+          <dt>ARIA</dt>
+          <dd>Attributes helping screen readers read UI.</dd>
+        </dl>
+      </aside>
+      <main class="content">
+        <h2 class="mainH2">Supported Format Chips</h2>
+        <div class="chip-wall">
+          <span class="chip">HTML5</span>
+          <span class="chip">CSS3</span>
+          <span class="chip">SVG</span>
+          <span class="chip">ARIA</span>
+          <span class="chip">MathML</span>
+        </div>
+      </main>
+    </div>
+    <footer class="site-footer">
+      <address>DocuSpec Labs • Noida, India</address>
+    </footer>
+  </body>
+</html>
